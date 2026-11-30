@@ -30,12 +30,16 @@ class GaiaUnavailable(RuntimeError):
 
 
 def _run(query: str, *, asynchronous: bool = False) -> pd.DataFrame:
-    from astroquery.gaia import Gaia  # imported lazily: tests never touch the network
-
     # astroquery prints the raw server reply when something goes wrong (e.g. a whole HTML
-    # maintenance page). We report errors ourselves, so keep its output out of the build log.
-    with contextlib.redirect_stdout(io.StringIO()) as captured:
+    # maintenance page), on stdout or stderr, and may already do so while being imported (it
+    # fetches server notices). We report errors ourselves, so keep all of that out of the build
+    # log, and look in it for the maintenance notice (the exception itself only says "syntax
+    # error": it tried to read the HTML page as XML).
+    captured = io.StringIO()
+    with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
         try:
+            from astroquery.gaia import Gaia  # imported lazily: tests never touch the network
+
             job = Gaia.launch_job_async(query) if asynchronous else Gaia.launch_job(query)
             return job.get_results().to_pandas()
         except Exception as error:
