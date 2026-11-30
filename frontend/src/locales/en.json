@@ -1,0 +1,193 @@
+{
+  "app": {
+    "name": "Cosmic App",
+    "tagline": "An interactive atlas of the stars around us"
+  },
+  "home": {
+    "prompt": "Search any star, or ask why the night sky is dark.",
+    "whyDarkLink": "Why is the night sky dark? →"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский"
+  },
+  "modes": {
+    "label": "Modes",
+    "map": "Map",
+    "skyAboveYou": "Sky above you",
+    "skyFromStar": "Sky from a star",
+    "scale": "Scale",
+    "whyDark": "Why is the sky dark?",
+    "comingSoon": "Coming soon"
+  },
+  "health": {
+    "checking": "Connecting to server…",
+    "ok": "Server online",
+    "down": "Server unreachable"
+  },
+  "search": {
+    "label": "Search stars, planets and exoplanets",
+    "placeholder": "Search a star, planet or exoplanet…",
+    "shortcut": "Press / to search",
+    "loading": "Searching…",
+    "none": "No matches for “{{query}}”",
+    "error": "Search is unavailable right now. The server may be waking up; try again in a moment.",
+    "results": "{{count}} results",
+    "viaSimbad": "found via SIMBAD",
+    "alias": "matches “{{alias}}”"
+  },
+  "kind": {
+    "star": "Star",
+    "planet": "Planet",
+    "dwarf_planet": "Dwarf planet",
+    "moon": "Moon",
+    "exoplanet": "Exoplanet"
+  },
+  "units": {
+    "km": "km",
+    "au": "AU",
+    "ly": "ly",
+    "pc": "pc",
+    "solar_mass": "M☉",
+    "earth_mass": "M⊕",
+    "solar_radius": "R☉",
+    "earth_radius": "R⊕",
+    "kelvin": "K"
+  },
+  "time": {
+    "seconds_one": "{{value}} second",
+    "seconds_other": "{{value}} seconds",
+    "minutes_one": "{{value}} minute",
+    "minutes_other": "{{value}} minutes",
+    "hours_one": "{{value}} hour",
+    "hours_other": "{{value}} hours",
+    "days_one": "{{value}} day",
+    "days_other": "{{value}} days",
+    "years_one": "{{value}} year",
+    "years_other": "{{value}} years",
+    "bce": "{{year}} BCE"
+  },
+  "panel": {
+    "close": "Close",
+    "loading": "Loading…",
+    "error": "Couldn't load this object. The server may be waking up.",
+    "showOnMap": "Show on map",
+    "measureFrom": "Measure distance from here",
+    "notOnMap": "Not on the star map yet",
+    "hostStar": "Host star",
+    "distanceFromSun": "Distance from the Sun (≈ Earth)",
+    "distanceFromEarth": "Distance from Earth today",
+    "lowConfidence": "Low-confidence distance: the measurement is too uncertain to fully trust.",
+    "uncertaintyUnknown": "uncertainty unknown",
+    "lightLeft": "The light you see now left it in {{year}}.",
+    "lightTakes": "Light takes {{time}} to get here.",
+    "unknown": "unknown",
+    "source": "Source: {{source}}",
+    "sources": "Sources",
+    "showSource": "Show source",
+    "fields": {
+      "mass": "Mass",
+      "radius": "Radius",
+      "temperature": "Temperature",
+      "spectralType": "Spectral type",
+      "apparentMag": "Apparent magnitude",
+      "absoluteMag": "Absolute magnitude",
+      "colorBv": "Colour index (B–V)",
+      "discovered": "Discovered",
+      "orbitalPeriod": "Orbital period",
+      "constellation": "Constellation"
+    },
+    "minimumMass": "minimum mass (M·sin i)",
+    "calculated": "estimated from a model, not measured",
+    "equilibrium": "equilibrium temperature",
+    "discoveredBy": "{{year}}, by {{method}}",
+    "days": "{{value}} days"
+  },
+  "distance": {
+    "title": "Distance",
+    "from": "From",
+    "to": "To",
+    "chooseB": "Now choose the second object: search for it, or tap a star on the map.",
+    "clear": "Clear",
+    "loading": "Calculating…",
+    "error": "Couldn't calculate this distance.",
+    "unknown": "Distance unknown: {{detail}}",
+    "result": "{{a}} → {{b}}",
+    "method": "Uncertainty: 68% range from 1,000 Monte Carlo samples of the parallax measurements.",
+    "showBoth": "Show both on map",
+    "lightBetween": "Light takes {{time}} to travel between them.",
+    "stale": "JPL Horizons is unreachable, so planet positions are from an older saved answer."
+  },
+  "map": {
+    "label": "3D map of stars around the Sun",
+    "loading": "Loading 120,000 stars…",
+    "loadError": "The star map couldn't load. Run “make data” if you're developing locally.",
+    "noWebgl": "Your browser can't show 3D graphics (WebGL), so the star map isn't available.",
+    "layers": "Layers",
+    "names": "Star names",
+    "exoplanetHosts": "Stars with planets",
+    "home": "Back to the Sun",
+    "sun": "Sun"
+  },
+  "compare": {
+    "title": "Compare",
+    "backToMap": "Back to the map",
+    "needTwo": "Pick 2–4 objects to compare: open any object and press “Add to comparison”.",
+    "error": "Couldn't load the comparison. The server may be waking up.",
+    "add": "Add to comparison",
+    "added": "In comparison ✓",
+    "remove": "Remove {{name}}",
+    "go": "Compare ({{count}})",
+    "kind": "Type",
+    "distance": "Distance from the Sun",
+    "inSolarSystem": "In the Solar System",
+    "sizesTitle": "Sizes, to scale",
+    "sizesHelp": "Everything is drawn to the same scale. Choose which object fills the picture: bigger ones run off the edge, smaller ones shrink to dots.",
+    "fitLabel": "Scale to",
+    "fit": "Fit {{name}}",
+    "noRadius": "No radius known for: {{names}}",
+    "tempsTitle": "Temperatures",
+    "tempsHelp": "Logarithmic scale. Colours show what a body glowing at that temperature looks like.",
+    "tooSmallList": "Too small to see at this scale (shown as dots): {{names}}"
+  },
+  "olbers": {
+    "title": "Why is the night sky dark?",
+    "s1": {
+      "title": "A question that sounds too simple",
+      "p1": "If the universe went on forever and was filled with stars, then whichever way you looked, your line of sight would sooner or later end on the surface of a star. The whole night sky would shine as brightly as the surface of the Sun.",
+      "p2": "Distance doesn't help: a star twice as far away sends us four times less light, but it also looks four times smaller, so each patch of its surface looks just as bright. This puzzle is called Olbers' paradox, after Heinrich Olbers, who wrote about it in 1823, though Johannes Kepler had raised it already in 1610."
+    },
+    "sim": {
+      "title": "Try it: build a universe",
+      "help": "Each pixel is one line of sight. It lights up if it reaches the surface of a star whose light has had time to arrive.",
+      "canvasLabel": "Simulated night sky, {{pct}}% as bright as a star's surface",
+      "brightness": "Sky brightness: {{pct}}% of a star's surface",
+      "sizeLegend": "How far the universe goes",
+      "infinite": "Forever (no edge)",
+      "noEdge": "No edge",
+      "sizeValue": "Edge at {{value}} billion light-years",
+      "ageLegend": "How old the universe is",
+      "eternal": "It has always existed",
+      "noBeginning": "No beginning",
+      "ageValue": "{{value}} billion years old",
+      "expanding": "The universe is expanding (light from far away is stretched, reddened and dimmed)",
+      "ourUniverse": "Our universe: 13.8 billion years old, expanding",
+      "paradox": "Back to the paradox: infinite and eternal",
+      "toyNote": "A toy model: the stars here are packed far more densely than in the real universe, so the effect shows up on screen. In the real universe, a line of sight would have to run unimaginably farther than the observable universe before hitting a star."
+    },
+    "s2": {
+      "title": "A universe with a birthday",
+      "p1": "Light needs time to travel. If the universe is 13.8 billion years old, we can only see light that has had at most 13.8 billion years to reach us. Along most lines of sight the first star is much farther away than that, so its light simply hasn't arrived yet. Untick “It has always existed” above and watch the sky go dark."
+    },
+    "s3": {
+      "title": "A universe that stretches",
+      "p1": "The universe is also expanding. Light from distant galaxies is stretched on its way to us: it arrives redder and much dimmer (its surface brightness falls with the fourth power of the stretch). Tick “expanding” and watch the far stars fade and redden, even in a universe with no edge and no beginning."
+    },
+    "answer": {
+      "title": "The answer",
+      "p1": "The night sky is dark because the universe has a finite age, about 13.8 billion years, so light from most of it hasn't reached us yet, and because it is expanding, which dims and reddens the light that does arrive. A child's question about the dark sky turns out to be evidence that the universe had a beginning."
+    }
+  }
+}

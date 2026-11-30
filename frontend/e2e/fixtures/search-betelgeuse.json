@@ -1,0 +1,22 @@
+[
+  {
+    "id": "star:hip:27989",
+    "name": "Betelgeuse",
+    "kind": "star",
+    "matched_alias": "Betelgeuse",
+    "score": 100.0,
+    "via": "exact",
+    "apparent_mag": 0.45,
+    "distance_pc": 152.67175572519085
+  },
+  {
+    "id": "star:hip:72622",
+    "name": "Zubenelgenubi",
+    "kind": "star",
+    "matched_alias": "Zubenelgenubi",
+    "score": 60.9,
+    "via": "fuzzy",
+    "apparent_mag": 2.75,
+    "distance_pc": 23.2396002788752
+  }
+]

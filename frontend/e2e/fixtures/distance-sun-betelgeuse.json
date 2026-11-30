@@ -1,0 +1,36 @@
+{
+  "a": { "id": "star:sol", "name": "Sun", "kind": "star" },
+  "b": { "id": "star:hip:27989", "name": "Betelgeuse", "kind": "star" },
+  "date": "2026-11-29",
+  "value": 497.9486682698373,
+  "unit": "ly",
+  "values": {
+    "km": 4710958139681477.0,
+    "au": 31490810.114060517,
+    "ly": 497.9486682698373,
+    "pc": 152.67175572519085
+  },
+  "distance_pc": 152.67175572519085,
+  "uncertainty": {
+    "minus": 56.61004806574573,
+    "plus": 71.9409060918232,
+    "minus_pc": 17.35671963922465,
+    "plus_pc": 22.057182077948397,
+    "median_pc": 151.97310491406247,
+    "samples": 1000,
+    "rejected_samples": 0,
+    "method": "monte_carlo_parallax"
+  },
+  "uncertainty_note": null,
+  "low_confidence": false,
+  "light_travel": {
+    "seconds": 15714064893.792215,
+    "years": 497.9486682698373,
+    "departed_year": 1528.9616671168842
+  },
+  "line_pc": [
+    [0.0, 0.0, 0.0],
+    [3.189299660723186, 151.36415620519708, 19.682113204002086]
+  ],
+  "notices": []
+}

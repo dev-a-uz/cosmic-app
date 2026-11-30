@@ -1,0 +1,193 @@
+{
+  "app": {
+    "name": "Cosmic App",
+    "tagline": "Atrofimizdagi yulduzlarning interaktiv atlasi"
+  },
+  "home": {
+    "prompt": "Istalgan yulduzni qidiring yoki tun osmoni nega qorongʻi ekanini soʻrang.",
+    "whyDarkLink": "Nega tun osmoni qorongʻi? →"
+  },
+  "language": {
+    "label": "Til",
+    "en": "English",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский"
+  },
+  "modes": {
+    "label": "Rejimlar",
+    "map": "Xarita",
+    "skyAboveYou": "Tepangizdagi osmon",
+    "skyFromStar": "Yulduzdan koʻrinadigan osmon",
+    "scale": "Masshtab",
+    "whyDark": "Osmon nega qorongʻi?",
+    "comingSoon": "Tez orada"
+  },
+  "health": {
+    "checking": "Serverga ulanmoqda…",
+    "ok": "Server ishlayapti",
+    "down": "Serverga ulanib boʻlmadi"
+  },
+  "search": {
+    "label": "Yulduz, sayyora va ekzosayyoralarni qidirish",
+    "placeholder": "Yulduz, sayyora yoki ekzosayyorani qidiring…",
+    "shortcut": "Qidirish uchun / tugmasini bosing",
+    "loading": "Qidirilmoqda…",
+    "none": "“{{query}}” boʻyicha hech narsa topilmadi",
+    "error": "Qidiruv hozir ishlamayapti. Server uygʻonayotgan boʻlishi mumkin, birozdan soʻng qayta urinib koʻring.",
+    "results": "Natijalar: {{count}}",
+    "viaSimbad": "SIMBAD orqali topildi",
+    "alias": "“{{alias}}” bilan mos"
+  },
+  "kind": {
+    "star": "Yulduz",
+    "planet": "Sayyora",
+    "dwarf_planet": "Mitti sayyora",
+    "moon": "Yoʻldosh",
+    "exoplanet": "Ekzosayyora"
+  },
+  "units": {
+    "km": "km",
+    "au": "a.b.",
+    "ly": "yorugʻlik yili",
+    "pc": "pk",
+    "solar_mass": "M☉",
+    "earth_mass": "M⊕",
+    "solar_radius": "R☉",
+    "earth_radius": "R⊕",
+    "kelvin": "K"
+  },
+  "time": {
+    "seconds_one": "{{value}} soniya",
+    "seconds_other": "{{value}} soniya",
+    "minutes_one": "{{value}} daqiqa",
+    "minutes_other": "{{value}} daqiqa",
+    "hours_one": "{{value}} soat",
+    "hours_other": "{{value}} soat",
+    "days_one": "{{value}} kun",
+    "days_other": "{{value}} kun",
+    "years_one": "{{value}} yil",
+    "years_other": "{{value}} yil",
+    "bce": "miloddan avvalgi {{year}}-yil"
+  },
+  "panel": {
+    "close": "Yopish",
+    "loading": "Yuklanmoqda…",
+    "error": "Obyektni yuklab boʻlmadi. Server uygʻonayotgan boʻlishi mumkin.",
+    "showOnMap": "Xaritada koʻrsatish",
+    "measureFrom": "Shu yerdan masofani oʻlchash",
+    "notOnMap": "Hozircha yulduzlar xaritasida yoʻq",
+    "hostStar": "Ona yulduz",
+    "distanceFromSun": "Quyoshdan masofa (≈ Yerdan)",
+    "distanceFromEarth": "Bugun Yerdan masofa",
+    "lowConfidence": "Ishonchliligi past masofa: oʻlchov toʻliq ishonish uchun juda noaniq.",
+    "uncertaintyUnknown": "xatolik nomaʼlum",
+    "lightLeft": "Hozir koʻrayotgan yorugʻligingiz undan {{year}}-yilda chiqqan.",
+    "lightTakes": "Yorugʻlik bu yerga {{time}}da yetib keladi.",
+    "unknown": "nomaʼlum",
+    "source": "Manba: {{source}}",
+    "sources": "Manbalar",
+    "showSource": "Manbani koʻrsatish",
+    "fields": {
+      "mass": "Massa",
+      "radius": "Radius",
+      "temperature": "Harorat",
+      "spectralType": "Spektral sinf",
+      "apparentMag": "Koʻrinma yulduz kattaligi",
+      "absoluteMag": "Absolyut yulduz kattaligi",
+      "colorBv": "Rang koʻrsatkichi (B–V)",
+      "discovered": "Kashf etilgan",
+      "orbitalPeriod": "Orbital davr",
+      "constellation": "Yulduz turkumi"
+    },
+    "minimumMass": "minimal massa (M·sin i)",
+    "calculated": "model asosida baholangan, oʻlchanmagan",
+    "equilibrium": "muvozanat harorati",
+    "discoveredBy": "{{year}}, usul: {{method}}",
+    "days": "{{value}} kun"
+  },
+  "distance": {
+    "title": "Masofa",
+    "from": "Qayerdan",
+    "to": "Qayergacha",
+    "chooseB": "Endi ikkinchi obyektni tanlang: uni qidiring yoki xaritadagi yulduzga bosing.",
+    "clear": "Tozalash",
+    "loading": "Hisoblanmoqda…",
+    "error": "Bu masofani hisoblab boʻlmadi.",
+    "unknown": "Masofa nomaʼlum: {{detail}}",
+    "result": "{{a}} → {{b}}",
+    "method": "Xatolik: parallaks oʻlchovlaridan 1000 ta Monte-Karlo namunasi boʻyicha 68% oraliq.",
+    "showBoth": "Ikkalasini xaritada koʻrsatish",
+    "lightBetween": "Yorugʻlik ular orasidagi masofani {{time}}da bosib oʻtadi.",
+    "stale": "JPL Horizons bilan aloqa yoʻq, shuning uchun sayyoralar joylashuvi oldingi saqlangan javobdan olindi."
+  },
+  "map": {
+    "label": "Quyosh atrofidagi yulduzlarning 3D xaritasi",
+    "loading": "120 000 ta yulduz yuklanmoqda…",
+    "loadError": "Yulduzlar xaritasi yuklanmadi. Lokal ishlayotgan boʻlsangiz, “make data” ni ishga tushiring.",
+    "noWebgl": "Brauzeringiz 3D grafikani (WebGL) koʻrsata olmaydi, shuning uchun yulduzlar xaritasi mavjud emas.",
+    "layers": "Qatlamlar",
+    "names": "Yulduz nomlari",
+    "exoplanetHosts": "Sayyorali yulduzlar",
+    "home": "Quyoshga qaytish",
+    "sun": "Quyosh"
+  },
+  "compare": {
+    "title": "Taqqoslash",
+    "backToMap": "Xaritaga qaytish",
+    "needTwo": "Taqqoslash uchun 2–4 ta obyekt tanlang: istalgan obyektni oching va “Taqqoslashga qoʻshish” tugmasini bosing.",
+    "error": "Taqqoslashni yuklab boʻlmadi. Server uygʻonayotgan boʻlishi mumkin.",
+    "add": "Taqqoslashga qoʻshish",
+    "added": "Taqqoslashda ✓",
+    "remove": "{{name}}ni olib tashlash",
+    "go": "Taqqoslash ({{count}})",
+    "kind": "Turi",
+    "distance": "Quyoshdan masofa",
+    "inSolarSystem": "Quyosh tizimida",
+    "sizesTitle": "Oʻlchamlar, bir xil masshtabda",
+    "sizesHelp": "Hammasi bir xil masshtabda chizilgan. Qaysi obyekt rasmni toʻldirishini tanlang: kattaroqlari chetdan chiqib ketadi, kichiklari nuqtaga aylanadi.",
+    "fitLabel": "Masshtab",
+    "fit": "{{name}} boʻyicha",
+    "noRadius": "Radiusi nomaʼlum: {{names}}",
+    "tempsTitle": "Haroratlar",
+    "tempsHelp": "Logarifmik shkala. Ranglar shu haroratda nurlanayotgan jism qanday koʻrinishini koʻrsatadi.",
+    "tooSmallList": "Bu masshtabda koʻrish uchun juda kichik (nuqta bilan koʻrsatilgan): {{names}}"
+  },
+  "olbers": {
+    "title": "Nega tun osmoni qorongʻi?",
+    "s1": {
+      "title": "Juda oddiy tuyuladigan savol",
+      "p1": "Agar koinot cheksiz va yulduzlarga toʻla boʻlganda, qaysi tomonga qaramang, nigohingiz ertami-kechmi biror yulduz sirtiga tushardi. Butun tun osmoni Quyosh sirtidek yorqin porlagan boʻlardi.",
+      "p2": "Masofa yordam bermaydi: ikki barobar uzoqdagi yulduzdan bizga toʻrt barobar kam yorugʻlik keladi, lekin u toʻrt barobar kichik ham koʻrinadi, shuning uchun sirtining har bir boʻlagi xuddi shunday yorqin koʻrinadi. Bu jumboq Olbers paradoksi deb ataladi: Genrix Olbers u haqda 1823-yilda yozgan, garchi Iogann Kepler bu savolni 1610-yildayoq koʻtargan boʻlsa ham."
+    },
+    "sim": {
+      "title": "Sinab koʻring: oʻz koinotingizni yarating",
+      "help": "Har bir piksel – bitta nigoh yoʻnalishi. U yorugʻligi bizgacha yetib kelishga ulgurgan yulduz sirtiga tushsa, piksel yonadi.",
+      "canvasLabel": "Modellangan tun osmoni: yulduz sirti yorqinligining {{pct}}%",
+      "brightness": "Osmon yorqinligi: yulduz sirtining {{pct}}%",
+      "sizeLegend": "Koinot qanchalik uzoqqa choʻziladi",
+      "infinite": "Cheksiz (cheti yoʻq)",
+      "noEdge": "Cheti yoʻq",
+      "sizeValue": "Cheti {{value}} milliard yorugʻlik yili uzoqlikda",
+      "ageLegend": "Koinot necha yoshda",
+      "eternal": "U doim mavjud boʻlgan",
+      "noBeginning": "Boshlanishi yoʻq",
+      "ageValue": "{{value}} milliard yosh",
+      "expanding": "Koinot kengaymoqda (uzoqdan kelgan yorugʻlik choʻziladi, qizaradi va xiralashadi)",
+      "ourUniverse": "Bizning koinot: 13,8 milliard yosh, kengaymoqda",
+      "paradox": "Paradoksga qaytish: cheksiz va abadiy",
+      "toyNote": "Bu soddalashtirilgan model: bu yerda yulduzlar haqiqiy koinotdagidan ancha zich joylashgan, shuning uchun taʼsir ekranda koʻrinadi. Haqiqiy koinotda nigoh biror yulduzga tushishi uchun kuzatiladigan koinotdan tasavvur qilib boʻlmas darajada uzoqroqqa borishi kerak boʻlardi."
+    },
+    "s2": {
+      "title": "Tugʻilgan kuni bor koinot",
+      "p1": "Yorugʻlik harakatlanishi uchun vaqt kerak. Agar koinot 13,8 milliard yoshda boʻlsa, biz faqat bizgacha yetib kelishi uchun koʻpi bilan 13,8 milliard yil vaqti boʻlgan yorugʻlikni koʻra olamiz. Aksariyat yoʻnalishlarda birinchi yulduz bundan ancha uzoqda, shuning uchun uning yorugʻligi hali yetib kelmagan. Yuqoridagi “U doim mavjud boʻlgan” belgisini olib tashlang va osmon qanday qorongʻilashishini koʻring."
+    },
+    "s3": {
+      "title": "Choʻzilayotgan koinot",
+      "p1": "Koinot kengaymoqda ham. Uzoq galaktikalardan kelayotgan yorugʻlik yoʻlda choʻziladi: u qizilroq va ancha xiraroq boʻlib yetib keladi (sirt yorqinligi choʻzilish koeffitsiyentining toʻrtinchi darajasiga mos ravishda kamayadi). “Kengaymoqda” belgisini qoʻying: cheti ham, boshlanishi ham yoʻq koinotda ham uzoq yulduzlar xiralashib, qizaradi."
+    },
+    "answer": {
+      "title": "Javob",
+      "p1": "Tun osmoni qorongʻi, chunki koinotning yoshi cheklangan – taxminan 13,8 milliard yil, va uning katta qismidan yorugʻlik hali bizga yetib kelmagan; bundan tashqari, koinot kengaymoqda va bu yetib kelayotgan yorugʻlikni xiralashtiradi va qizartiradi. Qorongʻi osmon haqidagi bolalarcha savol koinotning boshlanishi borligiga dalil boʻlib chiqadi."
+    }
+  }
+}

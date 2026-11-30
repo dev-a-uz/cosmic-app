@@ -1,0 +1,1335 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cosmic App API",
+    "description": "Stars, planets and exoplanets: search, properties, distances with uncertainty. Every value carries its source. Unknown values are null, never 0.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health",
+        "description": "Liveness check. Also used by the frontend to wake a sleeping free-tier server.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": [
+          "objects"
+        ],
+        "summary": "Search Objects",
+        "description": "Typo-tolerant search over names, aliases and catalogue IDs (HIP, HD, HR, Gliese, Gaia),\nwith SIMBAD as a fallback for names we don't list.",
+        "operationId": "search_objects_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Name or catalogue id",
+              "title": "Q"
+            },
+            "description": "Name or catalogue id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SearchHit"
+                  },
+                  "title": "Response Search Objects Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/objects/{object_id}": {
+      "get": {
+        "tags": [
+          "objects"
+        ],
+        "summary": "Get Object",
+        "description": "Everything we know about one object, with the source of every field.\nSolar System bodies include today's position from JPL Horizons (null if unavailable).",
+        "operationId": "get_object_objects__object_id__get",
+        "parameters": [
+          {
+            "name": "object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CelestialObject"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/distance": {
+      "get": {
+        "tags": [
+          "distance"
+        ],
+        "summary": "Get Distance",
+        "description": "Distance between two objects: auto-chosen unit, Monte Carlo uncertainty, light-travel time.",
+        "operationId": "get_distance_distance_get",
+        "parameters": [
+          {
+            "name": "a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Object id, e.g. star:hip:70890",
+              "title": "A"
+            },
+            "description": "Object id, e.g. star:hip:70890"
+          },
+          {
+            "name": "b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Object id, e.g. star:hip:71683",
+              "title": "B"
+            },
+            "description": "Object id, e.g. star:hip:71683"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "For planet positions; default today",
+              "title": "Date"
+            },
+            "description": "For planet positions; default today"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DistanceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compare": {
+      "get": {
+        "tags": [
+          "objects"
+        ],
+        "summary": "Compare",
+        "description": "Objects side by side, with sizes and masses in common units so the comparison is fair.",
+        "operationId": "compare_compare_get",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "2–4 comma-separated object ids",
+              "title": "Ids"
+            },
+            "description": "2–4 comma-separated object ids"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/solar-system": {
+      "get": {
+        "tags": [
+          "distance"
+        ],
+        "summary": "Solar System",
+        "description": "Heliocentric positions of the planets, the Moon and Pluto from JPL Horizons (cached 24 h).",
+        "operationId": "solar_system_solar_system_get",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default: today (UTC)",
+              "title": "Date"
+            },
+            "description": "Default: today (UTC)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolarSystemResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CelestialObject": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "examples": [
+              "star:hip:32349"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "star",
+              "planet",
+              "dwarf_planet",
+              "moon",
+              "exoplanet"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "ra_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ra Deg",
+            "description": "ICRS, J2000"
+          },
+          "dec_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dec Deg"
+          },
+          "distance_pc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Pc",
+            "description": "From the Sun; null = unknown"
+          },
+          "distance_err_pc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Err Pc"
+          },
+          "distance_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "gaia_dr4",
+                  "gaia_dr3",
+                  "hipparcos_2007",
+                  "hyg",
+                  "exoplanet_archive",
+                  "jpl_horizons"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Source"
+          },
+          "distance_low_confidence": {
+            "type": "boolean",
+            "title": "Distance Low Confidence",
+            "description": "True when the parallax signal-to-noise is ≤ 5, or no error is known",
+            "default": false
+          },
+          "parallax_mas": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parallax Mas"
+          },
+          "parallax_err_mas": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parallax Err Mas"
+          },
+          "xyz_pc": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xyz Pc",
+            "description": "Heliocentric, ICRS axes. Stars only; see `position` for planets"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Position"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mass": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "radius": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "temperature_k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature K"
+          },
+          "temperature_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Kind",
+            "description": "e.g. 'equilibrium' for exoplanets"
+          },
+          "spectral_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spectral Type"
+          },
+          "apparent_mag": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apparent Mag"
+          },
+          "absolute_mag": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Absolute Mag"
+          },
+          "color_bv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color Bv"
+          },
+          "host_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host Id"
+          },
+          "extra": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extra",
+            "default": {}
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "aliases",
+          "sources"
+        ],
+        "title": "CelestialObject"
+      },
+      "CompareItem": {
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/CelestialObject"
+          },
+          "radius_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius Km"
+          },
+          "radius_earth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius Earth"
+          },
+          "radius_solar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius Solar"
+          },
+          "mass_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mass Kg"
+          },
+          "mass_earth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mass Earth"
+          },
+          "mass_solar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mass Solar"
+          },
+          "temperature_k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature K"
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "radius_km",
+          "radius_earth",
+          "radius_solar",
+          "mass_kg",
+          "mass_earth",
+          "mass_solar",
+          "temperature_k"
+        ],
+        "title": "CompareItem"
+      },
+      "CompareResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CompareItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CompareResponse"
+      },
+      "DistanceResponse": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "b": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date",
+            "description": "Date used for Solar System positions and light-travel year"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value",
+            "description": "Distance in `unit`"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "au",
+              "ly",
+              "pc"
+            ],
+            "title": "Unit",
+            "description": "Chosen automatically: km near Earth, AU in the Solar System, ly beyond"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "km",
+                "au",
+                "ly",
+                "pc"
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          },
+          "distance_pc": {
+            "type": "number",
+            "title": "Distance Pc"
+          },
+          "uncertainty": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DistanceUncertainty"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when an input has no known error (e.g. a HYG-only distance)"
+          },
+          "uncertainty_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty Note"
+          },
+          "low_confidence": {
+            "type": "boolean",
+            "title": "Low Confidence"
+          },
+          "light_travel": {
+            "$ref": "#/components/schemas/LightTravel"
+          },
+          "line_pc": {
+            "prefixItems": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Line Pc",
+            "description": "End points for drawing the line in the 3D map"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "date",
+          "value",
+          "unit",
+          "values",
+          "distance_pc",
+          "low_confidence",
+          "light_travel",
+          "line_pc"
+        ],
+        "title": "DistanceResponse"
+      },
+      "DistanceUncertainty": {
+        "properties": {
+          "minus": {
+            "type": "number",
+            "title": "Minus",
+            "description": "In `unit`: value − minus is the 16th percentile"
+          },
+          "plus": {
+            "type": "number",
+            "title": "Plus",
+            "description": "In `unit`: value + plus is the 84th percentile"
+          },
+          "minus_pc": {
+            "type": "number",
+            "title": "Minus Pc"
+          },
+          "plus_pc": {
+            "type": "number",
+            "title": "Plus Pc"
+          },
+          "median_pc": {
+            "type": "number",
+            "title": "Median Pc"
+          },
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          },
+          "rejected_samples": {
+            "type": "integer",
+            "title": "Rejected Samples",
+            "description": "Monte Carlo draws with parallax ≤ 0, left out"
+          },
+          "method": {
+            "type": "string",
+            "const": "monte_carlo_parallax",
+            "title": "Method",
+            "default": "monte_carlo_parallax"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minus",
+          "plus",
+          "minus_pc",
+          "plus_pc",
+          "median_pc",
+          "samples",
+          "rejected_samples"
+        ],
+        "title": "DistanceUncertainty"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "Health"
+      },
+      "LightTravel": {
+        "properties": {
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "years": {
+            "type": "number",
+            "title": "Years"
+          },
+          "departed_year": {
+            "type": "number",
+            "title": "Departed Year",
+            "description": "When the light arriving now left (decimal year; ≤ 0 means BCE, astronomical year numbering)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seconds",
+          "years",
+          "departed_year"
+        ],
+        "title": "LightTravel"
+      },
+      "ObjectRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "star",
+              "planet",
+              "dwarf_planet",
+              "moon",
+              "exoplanet"
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "title": "ObjectRef"
+      },
+      "Position": {
+        "properties": {
+          "xyz_au": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Xyz Au"
+          },
+          "xyz_pc": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Xyz Pc"
+          },
+          "epoch": {
+            "type": "string",
+            "title": "Epoch",
+            "description": "ISO date, 00:00 TDB"
+          },
+          "frame": {
+            "type": "string",
+            "const": "heliocentric ICRF, equatorial axes",
+            "title": "Frame",
+            "default": "heliocentric ICRF, equatorial axes"
+          },
+          "source": {
+            "type": "string",
+            "const": "jpl_horizons",
+            "title": "Source",
+            "default": "jpl_horizons"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "True if Horizons was down and this is an older cached answer",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "xyz_au",
+          "xyz_pc",
+          "epoch"
+        ],
+        "title": "Position",
+        "description": "Position of a Solar System body on a date (review item B5: kept separate from the object,\nbecause it changes)."
+      },
+      "Quantity": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit",
+            "description": "e.g. 'solar_mass', 'earth_mass', 'solar_radius', 'earth_radius'"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind",
+            "description": "What the number means: 'mass', 'minimum_mass' (M·sin i), 'calculated_mass' (from a mass–radius model, not measured), 'radius', 'calculated_radius'"
+          },
+          "err_plus": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Err Plus"
+          },
+          "err_minus": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Err Minus"
+          },
+          "reference_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Url",
+            "description": "Link to the paper, for literature values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "unit"
+        ],
+        "title": "Quantity"
+      },
+      "SearchHit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "star",
+              "planet",
+              "dwarf_planet",
+              "moon",
+              "exoplanet"
+            ],
+            "title": "Kind"
+          },
+          "matched_alias": {
+            "type": "string",
+            "title": "Matched Alias"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "0–100, higher is a closer match"
+          },
+          "via": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "prefix",
+              "fuzzy",
+              "simbad"
+            ],
+            "title": "Via"
+          },
+          "apparent_mag": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apparent Mag"
+          },
+          "distance_pc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Pc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "matched_alias",
+          "score",
+          "via"
+        ],
+        "title": "SearchHit"
+      },
+      "SolarSystemBody": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "star",
+              "planet",
+              "dwarf_planet",
+              "moon",
+              "exoplanet"
+            ],
+            "title": "Kind"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "distance_from_earth_au": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance From Earth Au"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "position",
+          "distance_from_earth_au"
+        ],
+        "title": "SolarSystemBody"
+      },
+      "SolarSystemResponse": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/SolarSystemBody"
+            },
+            "type": "array",
+            "title": "Bodies"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "bodies",
+          "stale"
+        ],
+        "title": "SolarSystemResponse"
+      },
+      "SourceRef": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field",
+            "description": "Which field this is about, e.g. 'distance' or 'mass'"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "Where the value came from, e.g. 'hipparcos_2007'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "source"
+        ],
+        "title": "SourceRef"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

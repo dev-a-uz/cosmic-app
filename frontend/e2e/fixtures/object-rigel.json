@@ -1,0 +1,39 @@
+{
+  "id": "star:hip:24436",
+  "kind": "star",
+  "name": "Rigel",
+  "aliases": ["19Bet Ori", "HD 34085", "HIP 24436", "HR 1713", "Rigel"],
+  "ra_deg": 78.63447,
+  "dec_deg": -8.20164,
+  "distance_pc": 264.55026455026456,
+  "distance_err_pc": 23.79552644102909,
+  "distance_source": "hipparcos_2007",
+  "distance_low_confidence": false,
+  "parallax_mas": 3.78,
+  "parallax_err_mas": 0.34,
+  "xyz_pc": [51.60105316894638, 256.7096899210454, -37.74001703909607],
+  "position": null,
+  "mass": null,
+  "radius": null,
+  "temperature_k": null,
+  "temperature_kind": null,
+  "spectral_type": "B8Ia",
+  "apparent_mag": 0.18,
+  "absolute_mag": -6.932541000813874,
+  "color_bv": -0.03,
+  "host_id": null,
+  "extra": {
+    "constellation": "Ori",
+    "hipparcos_parallax_err_mas": 0.34,
+    "hipparcos_parallax_mas": 3.78,
+    "hyg_distance_pc": 264.5503
+  },
+  "sources": [
+    { "field": "absolute_mag", "source": "derived: apparent_mag and distance (distance modulus)" },
+    { "field": "apparent_mag", "source": "hyg" },
+    { "field": "color_bv", "source": "hyg" },
+    { "field": "distance", "source": "hipparcos_2007" },
+    { "field": "position", "source": "hyg" },
+    { "field": "spectral_type", "source": "hyg" }
+  ]
+}

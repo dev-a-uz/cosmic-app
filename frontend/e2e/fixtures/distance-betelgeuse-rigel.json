@@ -1,0 +1,36 @@
+{
+  "a": { "id": "star:hip:27989", "name": "Betelgeuse", "kind": "star" },
+  "b": { "id": "star:hip:24436", "name": "Rigel", "kind": "star" },
+  "date": "2026-11-29",
+  "value": 421.97476864382,
+  "unit": "ly",
+  "values": {
+    "km": 3992189552368820.5,
+    "au": 26686138.87141925,
+    "ly": 421.97476864382,
+    "pc": 129.37805220853045
+  },
+  "distance_pc": 129.37805220853045,
+  "uncertainty": {
+    "minus": 75.09493333772693,
+    "plus": 97.13273400810905,
+    "minus_pc": 23.024211227580082,
+    "plus_pc": 29.78103162908738,
+    "median_pc": 130.6079662640975,
+    "samples": 1000,
+    "rejected_samples": 0,
+    "method": "monte_carlo_parallax"
+  },
+  "uncertainty_note": null,
+  "low_confidence": false,
+  "light_travel": {
+    "seconds": 13316510958.954214,
+    "years": 421.97476864382,
+    "departed_year": 1604.9355667429015
+  },
+  "line_pc": [
+    [3.189299660723186, 151.36415620519708, 19.682113204002086],
+    [51.60105316894638, 256.7096899210454, -37.74001703909607]
+  ],
+  "notices": []
+}

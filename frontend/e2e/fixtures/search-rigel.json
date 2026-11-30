@@ -1,0 +1,22 @@
+[
+  {
+    "id": "star:hip:24436",
+    "name": "Rigel",
+    "kind": "star",
+    "matched_alias": "Rigel",
+    "score": 100.0,
+    "via": "exact",
+    "apparent_mag": 0.18,
+    "distance_pc": 264.55026455026456
+  },
+  {
+    "id": "star:hip:71683",
+    "name": "Rigil Kentaurus",
+    "kind": "star",
+    "matched_alias": "Rigil Kentaurus",
+    "score": 72.0,
+    "via": "fuzzy",
+    "apparent_mag": -0.01,
+    "distance_pc": 1.324836713875015
+  }
+]

@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Project colours. Text on these backgrounds uses slate-100/300/400, all above WCAG AA contrast. */
+@theme {
+  --color-space-950: #05070f;
+  --color-space-900: #0b1020;
+}
+
+body {
+  @apply bg-space-950 text-slate-100 antialiased;
+  background-image: radial-gradient(ellipse at 50% 30%, var(--color-space-900), transparent 70%);
+}
+
+/* Respect the operating system's "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Star names on the map (drei <Html>). Small text with a dark halo so it reads on any sky. */
+.star-label {
+  display: block;
+  transform: translate(8px, -50%);
+  white-space: nowrap;
+  font-size: 11px;
+  color: rgb(203 213 225);
+  text-shadow:
+    0 0 4px #05070f,
+    0 0 8px #05070f;
+  user-select: none;
+}
+.star-label--hover {
+  color: white;
+  font-weight: 600;
+}
+
+/* Rings around the selected star and the two ends of a distance. */
+.star-marker {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2px solid rgb(56 189 248);
+  box-shadow: 0 0 12px rgb(56 189 248 / 0.6);
+}
+.star-marker--a,
+.star-marker--b {
+  border-color: rgb(251 191 36);
+  box-shadow: 0 0 12px rgb(251 191 36 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-marker--selected {
+    animation: marker-pulse 2s ease-in-out infinite;
+  }
+}
+@keyframes marker-pulse {
+  50% {
+    transform: scale(1.25);
+    opacity: 0.6;
+  }
+}

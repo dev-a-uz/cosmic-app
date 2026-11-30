@@ -1,0 +1,39 @@
+{
+  "id": "star:hip:27989",
+  "kind": "star",
+  "name": "Betelgeuse",
+  "aliases": ["58Alp Ori", "Betelgeuse", "HD 39801", "HIP 27989", "HR 2061"],
+  "ra_deg": 88.792935,
+  "dec_deg": 7.407063,
+  "distance_pc": 152.67175572519085,
+  "distance_err_pc": 19.346191946856244,
+  "distance_source": "hipparcos_2007",
+  "distance_low_confidence": false,
+  "parallax_mas": 6.55,
+  "parallax_err_mas": 0.83,
+  "xyz_pc": [3.189299660723186, 151.36415620519708, 19.682113204002086],
+  "position": null,
+  "mass": null,
+  "radius": null,
+  "temperature_k": null,
+  "temperature_kind": null,
+  "spectral_type": "M2Ib",
+  "apparent_mag": 0.45,
+  "absolute_mag": -5.468793500041085,
+  "color_bv": 1.5,
+  "host_id": null,
+  "extra": {
+    "constellation": "Ori",
+    "hipparcos_parallax_err_mas": 0.83,
+    "hipparcos_parallax_mas": 6.55,
+    "hyg_distance_pc": 152.6718
+  },
+  "sources": [
+    { "field": "absolute_mag", "source": "derived: apparent_mag and distance (distance modulus)" },
+    { "field": "apparent_mag", "source": "hyg" },
+    { "field": "color_bv", "source": "hyg" },
+    { "field": "distance", "source": "hipparcos_2007" },
+    { "field": "position", "source": "hyg" },
+    { "field": "spectral_type", "source": "hyg" }
+  ]
+}
