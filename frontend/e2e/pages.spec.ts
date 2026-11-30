@@ -1,5 +1,6 @@
 /**
- * Stage 5 pages, end to end: the comparison view (a shared link) and "Why is the night sky dark?".
+ * Stage 5 pages, end to end: the comparison view (a shared link), "Why is the night sky dark?",
+ * the sky from Earth and the planets, and the scale journey.
  * API answers are fixtures recorded from the real API on 2026-11-30.
  */
 import { expect, test } from '@playwright/test';
@@ -56,4 +57,28 @@ test('the Olbers page: infinite and eternal is bright, our universe is dark', as
   await page.getByRole('button', { name: /Our universe/ }).click();
   await expect(page.getByText(/Sky brightness: [0-9.]+% of a star/)).not.toHaveText(/100%/);
   await expect(page.getByRole('heading', { name: 'The answer' })).toBeVisible();
+});
+
+test('the sky from Earth, then from Venus and Mars', async ({ page }) => {
+  await page.goto('/#/sky-above');
+  await expect(page.getByRole('heading', { name: 'The sky above you', level: 2 })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Sky chart/ })).toBeVisible();
+  await expect(page.getByText(/The Moon is \d+% lit/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Mars', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'The sky from Mars', level: 2 })).toBeVisible();
+  await expect(page.getByText(/From Mars, 1\.\d+ AU from the Sun, .*smaller/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Venus', exact: true }).click();
+  await expect(page.getByText(/From Venus, 0\.7\d* AU from the Sun, .*bigger/)).toBeVisible();
+});
+
+test('the scale journey: jump between stops', async ({ page }) => {
+  await page.goto('/#/scale');
+  await expect(page.getByRole('heading', { name: 'Earth', level: 2 })).toBeVisible();
+  await page.getByRole('button', { name: 'Nearest stars', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'The nearest stars', level: 2 })).toBeVisible();
+  await expect(page.getByText(/1 square = \d+ ly/)).toBeVisible();
+  await page.getByRole('button', { name: 'Milky Way', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'The Milky Way', level: 2 })).toBeVisible();
 });
