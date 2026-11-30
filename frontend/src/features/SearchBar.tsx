@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type SearchHit } from '../lib/api';
+import { useNameOf } from '../lib/localNames';
 import { useSearch } from '../lib/queries';
 import { navigate } from '../lib/route';
 import { KIND_ICON } from './icons';
@@ -23,6 +24,7 @@ function useDebounced<T>(value: T, ms: number): T {
 
 export function SearchBar() {
   const { t } = useTranslation();
+  const nameOf = useNameOf();
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -149,10 +151,10 @@ export function SearchBar() {
                   {KIND_ICON[hit.kind]}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-slate-100">{hit.name}</span>
+                  <span className="block truncate text-slate-100">{nameOf(hit.id, hit.name)}</span>
                   <span className="block truncate text-xs text-slate-400">
                     {t(`kind.${hit.kind}`)}
-                    {hit.matched_alias !== hit.name &&
+                    {hit.matched_alias !== nameOf(hit.id, hit.name) &&
                       ` · ${t('search.alias', { alias: hit.matched_alias })}`}
                     {hit.via === 'simbad' && ` · ${t('search.viaSimbad')}`}
                   </span>

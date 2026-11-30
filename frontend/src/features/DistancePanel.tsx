@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ApiError } from '../lib/api';
+import { useNameOf } from '../lib/localNames';
 import { useDistance, useObject } from '../lib/queries';
 import { useAppStore } from '../state/store';
 import { useMapIndex } from './navigation';
@@ -13,6 +14,7 @@ import { DistanceValue, LightTravel } from './Value';
 
 export function DistancePanel() {
   const { t } = useTranslation();
+  const nameOf = useNameOf();
   const { a, b, choosingB } = useAppStore((s) => s.distance);
   const objectA = useObject(a);
   const objectB = useObject(b);
@@ -34,7 +36,7 @@ export function DistancePanel() {
     .filter(
       (o) => o && o.distance_pc == null && !o.id.includes(':sol:') && o.id !== 'moon:earth:moon',
     )
-    .map((o) => o!.name)
+    .map((o) => nameOf(o!.id, o!.name))
     .join(', ');
   const errorDetail =
     result.error instanceof ApiError && result.error.status === 422 ? unknownNames || null : null;
@@ -61,11 +63,12 @@ export function DistancePanel() {
         </button>
       </div>
       <p className="text-sm text-slate-200">
-        <span className="text-slate-400">{t('distance.from')}:</span> {objectA.data?.name ?? '…'}
+        <span className="text-slate-400">{t('distance.from')}:</span>{' '}
+        {objectA.data ? nameOf(objectA.data.id, objectA.data.name) : '…'}
       </p>
       <p className="text-sm text-slate-200">
         <span className="text-slate-400">{t('distance.to')}:</span>{' '}
-        {b ? (objectB.data?.name ?? '…') : '—'}
+        {b ? (objectB.data ? nameOf(objectB.data.id, objectB.data.name) : '…') : '—'}
       </p>
       {choosingB && (
         <p className="mt-2 rounded-lg bg-amber-500/10 p-2 text-xs text-amber-100">

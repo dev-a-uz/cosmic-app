@@ -1,6 +1,7 @@
 /** The objects picked for comparison, shown as chips above the mode bar, plus "Compare". */
 import { useTranslation } from 'react-i18next';
 
+import { useNameOf } from '../../lib/localNames';
 import { useObject } from '../../lib/queries';
 import { navigate } from '../../lib/route';
 import { useAppStore } from '../../state/store';
@@ -8,8 +9,9 @@ import { useAppStore } from '../../state/store';
 function Chip({ id }: { id: string }) {
   const { t } = useTranslation();
   const object = useObject(id);
+  const nameOf = useNameOf();
   const toggleCompare = useAppStore((s) => s.toggleCompare);
-  const name = object.data?.name ?? '…';
+  const name = object.data ? nameOf(id, object.data.name) : '…';
   return (
     <span className="flex items-center gap-1 rounded-full bg-violet-400/15 py-1 pr-1 pl-3 text-xs text-violet-100">
       {name}

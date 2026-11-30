@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { formatSignificant } from '../i18n/format';
 import type { CelestialObject } from '../lib/api';
+import { useNameOf } from '../lib/localNames';
 import { referenceFor, useDistance, useObject } from '../lib/queries';
 import { navigate } from '../lib/route';
 import { useAppStore } from '../state/store';
@@ -19,6 +20,7 @@ function sourceOf(object: CelestialObject, field: string): string | null {
 
 export function ObjectPanel({ id }: { id: string }) {
   const { t } = useTranslation();
+  const nameOf = useNameOf();
   const lang = useLanguage();
   const object = useObject(id);
   const reference = object.data ? referenceFor(id, object.data.kind) : null;
@@ -38,6 +40,11 @@ export function ObjectPanel({ id }: { id: string }) {
     v == null ? <Unknown /> : formatSignificant(v, lang, digits);
   const index = mapIndex(o.id, o.host_id);
   const extra = o.extra as Record<string, unknown>;
+  // Heading in the interface language; the official name then leads the "also known as" line.
+  const shownName = nameOf(o.id, o.name);
+  const otherNames = [o.name, ...o.aliases].filter(
+    (a, i, all) => a !== shownName && all.indexOf(a) === i,
+  );
 
   return (
     <article aria-labelledby="object-title" className="p-4">
@@ -51,15 +58,10 @@ export function ObjectPanel({ id }: { id: string }) {
             id="object-title"
             className="text-[28px] leading-tight font-bold tracking-[-0.02em] text-slate-50"
           >
-            {o.name}
+            {shownName}
           </h2>
-          {o.aliases.length > 1 && (
-            <p className="mt-0.5 text-xs text-slate-400">
-              {o.aliases
-                .filter((a) => a !== o.name)
-                .slice(0, 4)
-                .join(' · ')}
-            </p>
+          {otherNames.length > 0 && (
+            <p className="mt-0.5 text-xs text-slate-400">{otherNames.slice(0, 4).join(' · ')}</p>
           )}
         </div>
         <button
@@ -142,7 +144,7 @@ export function ObjectPanel({ id }: { id: string }) {
               className="text-sky-300 underline-offset-2 hover:underline"
               onClick={() => choose(host.data.id)}
             >
-              {host.data.name}
+              {nameOf(host.data.id, host.data.name)}
             </button>
           </Row>
         )}

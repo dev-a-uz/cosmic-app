@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatSignificant } from '../../i18n/format';
+import { useNameAt } from '../../lib/localNames';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
 import { GALACTIC_CENTRE } from '../../map/skyBackground';
 import { useStarData } from '../../map/useStarData';
@@ -102,6 +103,7 @@ function galaxyImage(size = 1024): HTMLCanvasElement {
 export function ScalePage() {
   const { t } = useTranslation();
   const lang = useLanguage();
+  const nameAt = useNameAt();
   const stars = useStarData();
   const reducedMotion = usePrefersReducedMotion();
   const [logW, setLogW] = useState(LOG_MIN + 0.2);
@@ -248,7 +250,8 @@ export function ScalePage() {
         const s = Number.isNaN(M) ? 0.6 : Math.max(0.5, 2.2 - 0.18 * M);
         ctx.fillStyle = `rgba(${Math.round(stars.data.colors[i * 3]! * 255)},${Math.round(stars.data.colors[i * 3 + 1]! * 255)},${Math.round(stars.data.colors[i * 3 + 2]! * 255)},${0.75 * sAlpha})`;
         ctx.fillRect(x - s / 2, y - s / 2, s, s);
-        const name = stars.data.labels.get(i);
+        const official = stars.data.labels.get(i);
+        const name = official && nameAt(i, official);
         if (name && i !== 0) {
           // Rank for labelling: among the nearest stars, nearness matters (Proxima is faint but
           // it's the one you want named); further out, brightness as seen from Earth.
@@ -343,7 +346,7 @@ export function ScalePage() {
       labels.unshift({ x: X(0), y: Y(0), text: t('sky.bodies.Sun'), color: '#fde68a' });
     }
     drawLabels(ctx, labels);
-  }, [logW, size, system, galaxy, starXY, stars.data, centreDir, t]);
+  }, [logW, size, system, galaxy, starXY, stars.data, centreDir, t, nameAt]);
 
   const stop = stopAt(logW);
   const bar = niceScale(10 ** logW / 5);

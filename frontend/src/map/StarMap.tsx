@@ -29,6 +29,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 
 import { useLanguage } from '../features/navigation';
 import { formatSignificant } from '../i18n/format';
+import { useNameAt, useNameOf } from '../lib/localNames';
 import { useObject } from '../lib/queries';
 import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion';
 import { useAppStore } from '../state/store';
@@ -182,6 +183,7 @@ function Labels({
   const { t } = useTranslation();
   const sunName = t('map.sun');
   const lang = useLanguage();
+  const nameAt = useNameAt(); // star names in the interface language (Сириус, Sirius…)
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const [labels, setLabels] = useState<Label[]>([]);
@@ -196,7 +198,8 @@ function Labels({
     const max = size.width < 640 ? 7 : 14;
     const candidates: { index: number; name: string; mag: number; faintMag?: number }[] = [];
     const p = new Vector3();
-    for (const [index, name] of data.labels) {
+    for (const [index, official] of data.labels) {
+      const name = nameAt(index, official);
       p.copy(starPosition(data, index)).add(offset);
       const mag = apparentMagnitude(data.absoluteMag[index]!, p.distanceTo(camera.position));
       if (index === hideIndex) continue; // the star we're standing on
@@ -257,7 +260,7 @@ function Labels({
         >
           <span className="star-label">
             {(data.flags[l.index]! & FLAG_SUN) === 0
-              ? l.name
+              ? nameAt(l.index, data.labels.get(l.index) ?? l.name)
               : l.faintMag !== undefined
                 ? t('map.sunTooFaint', { mag: formatSignificant(l.faintMag, lang, 3) })
                 : sunName}
@@ -270,15 +273,17 @@ function Labels({
 }
 
 function HoverLabel({ data, index, id }: { data: StarData; index: number; id: string }) {
-  const name = data.labels.get(index);
-  const object = useObject(name ? null : id);
+  const nameOf = useNameOf();
+  const official = data.labels.get(index);
+  const object = useObject(official ? null : id);
+  const name = official ?? object.data?.name;
   return (
     <Html
       position={starPosition(data, index)}
       zIndexRange={LABEL_Z}
       style={{ pointerEvents: 'none' }}
     >
-      <span className="star-label star-label--hover">{name ?? object.data?.name ?? '…'}</span>
+      <span className="star-label star-label--hover">{name ? nameOf(id, name) : '…'}</span>
     </Html>
   );
 }

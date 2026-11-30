@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useNameOf } from '../lib/localNames';
 import { useObject } from '../lib/queries';
 import { useAppStore } from '../state/store';
 import { DistancePanel } from './DistancePanel';
@@ -15,12 +16,14 @@ export function SidePanel() {
   const selectedId = useAppStore((s) => s.selectedId);
   const distanceA = useAppStore((s) => s.distance.a);
   const selected = useObject(selectedId);
+  const nameOf = useNameOf();
+  const label = selected.data ? nameOf(selected.data.id, selected.data.name) : t('distance.title');
   const [collapsed, setCollapsed] = useState(false);
   if (!selectedId && !distanceA) return null;
 
   return (
     <aside
-      aria-label={selected.data?.name ?? t('distance.title')}
+      aria-label={label}
       className={[
         'pointer-events-auto absolute z-30 overflow-y-auto border-slate-800 bg-slate-950/92 shadow-2xl backdrop-blur',
         // Phone: bottom sheet above the mode bar.
@@ -34,7 +37,7 @@ export function SidePanel() {
         type="button"
         onClick={() => setCollapsed((c) => !c)}
         aria-expanded={!collapsed}
-        aria-label={selected.data?.name ?? t('distance.title')}
+        aria-label={label}
         className="flex w-full justify-center pt-2 pb-1 md:hidden"
       >
         <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-slate-600" />

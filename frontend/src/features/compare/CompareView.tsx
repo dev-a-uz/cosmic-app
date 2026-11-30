@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { formatSignificant } from '../../i18n/format';
 import type { CompareResponse } from '../../lib/api';
+import { useNameOf } from '../../lib/localNames';
 import { useCompare } from '../../lib/queries';
 import { navigate } from '../../lib/route';
 import { temperatureToRgb } from '../../map/color';
@@ -33,6 +34,12 @@ function sourceOf(item: Item, field: string): string | undefined {
 export function CompareView({ ids }: { ids: string[] }) {
   const { t } = useTranslation();
   const compare = useCompare(ids);
+  const nameOf = useNameOf();
+  // Names in the interface language, once here, so every table cell and picture label uses them.
+  const items = compare.data?.items.map((i) => ({
+    ...i,
+    object: { ...i.object, name: nameOf(i.object.id, i.object.name) },
+  }));
 
   return (
     <div className="absolute inset-x-0 top-0 bottom-14 z-20 overflow-y-auto bg-space-950 pt-16">
@@ -52,7 +59,7 @@ export function CompareView({ ids }: { ids: string[] }) {
           <p className="text-slate-300">{t('panel.loading')}</p>
         )}
         {compare.isError && <p className="text-rose-300">{t('compare.error')}</p>}
-        {compare.data && <Comparison items={compare.data.items} />}
+        {items && <Comparison items={items} />}
       </div>
     </div>
   );

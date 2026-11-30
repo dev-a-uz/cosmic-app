@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatSignificant } from '../i18n/format';
+import { useNameOf } from '../lib/localNames';
 import { useObject } from '../lib/queries';
 import { navigate } from '../lib/route';
 import { useLanguage } from './navigation';
@@ -17,7 +18,8 @@ export function SkyFromBanner({ id }: { id: string }) {
   const { t } = useTranslation();
   const lang = useLanguage();
   const star = useObject(id);
-  const name = star.data?.name ?? '…';
+  const nameOf = useNameOf();
+  const name = star.data ? nameOf(id, star.data.name) : '…';
   const ly = star.data?.distance_pc != null ? star.data.distance_pc * LY_PER_PC : null;
   // The banner covers part of the sky, so it can shrink to a small pill (reopened per star).
   const [hidden, setHidden] = useState(false);

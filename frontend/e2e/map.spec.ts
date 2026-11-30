@@ -46,6 +46,11 @@ async function mockData(page: Page) {
   );
   await page.route('**/data/stars-ids.json', (route) => route.fulfill({ json: IDS }));
   await page.route('**/data/stars-labels.json', (route) => route.fulfill({ json: LABELS }));
+  await page.route('**/data/names-localized.json', (route) =>
+    route.fulfill({
+      json: [{ id: 'star:hip:27989', ru: 'Бетельгейзе', uz: 'Betelgeyze', index: 1 }],
+    }),
+  );
   await page.route('**/api/health', (route) =>
     route.fulfill({ json: { status: 'ok', version: 'test' } }),
   );
@@ -133,4 +138,15 @@ test('stand on Betelgeuse, hide the banner, go back to the map', async ({ page }
   await page.getByRole('button', { name: /Back to the map/ }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.getByRole('heading', { name: /standing on/ })).toBeHidden();
+});
+
+test('star names follow the interface language', async ({ page }) => {
+  await mockData(page);
+  await page.addInitScript(() => localStorage.setItem('cosmic-app.language', 'ru'));
+  await page.goto('/#/sky-from?id=star:hip:27989');
+  await expect(page.getByRole('heading', { name: /Бетельгейзе/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Oʻzbekcha' }).click();
+  await expect(page.getByRole('heading', { name: /Betelgeyze/ })).toBeVisible();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.getByRole('heading', { name: /Betelgeuse/ })).toBeVisible();
 });
