@@ -122,3 +122,15 @@ test('a slow star download shows a loading message, then the map', async ({ page
   release();
   await expect(page.getByText('Loading 120,000 stars…')).toBeHidden();
 });
+
+test('stand on Betelgeuse, hide the banner, go back to the map', async ({ page }) => {
+  await mockData(page);
+  await page.goto('/#/sky-from?id=star:hip:27989');
+  await expect(page.getByRole('heading', { name: "You're standing on Betelgeuse" })).toBeVisible();
+  await page.getByRole('button', { name: 'Hide' }).click();
+  await expect(page.getByRole('button', { name: 'Where am I? · Betelgeuse' })).toBeVisible();
+  await page.getByRole('button', { name: 'Where am I? · Betelgeuse' }).click();
+  await page.getByRole('button', { name: /Back to the map/ }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.getByRole('heading', { name: /standing on/ })).toBeHidden();
+});

@@ -27,12 +27,20 @@ attribute float flags;      // bit 0 = exoplanet host (see starfile.ts)
 uniform float uLimit;           // magnitude limit ("exposure"), set from the zoom level
 uniform float uPixelRatio;      // device pixels per CSS pixel
 uniform float uHighlightHosts;  // 1.0 = draw rings around exoplanet host stars
+uniform int uHideIndex;         // star the camera is standing inside ("sky from a star"); -1 = none
+uniform float uBoost;           // extra magnitudes of "exposure" from the brightness slider
 
 varying vec3 vColor;
 varying float vAlpha;
 varying float vRing;
 
 void main() {
+  // Standing inside a star: don't draw it (it would fill the whole screen).
+  if (gl_VertexID == uHideIndex) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0); // outside the clip volume: discarded
+    gl_PointSize = 0.0;
+    return;
+  }
   vec4 world = modelMatrix * vec4(position, 1.0);
   float d = max(distance(world.xyz, cameraPosition), ${f(MIN_DISTANCE_PC)});
 
@@ -44,8 +52,8 @@ void main() {
   } else {
     // Distance modulus, m = M + 5 log10(d / 10 pc). GLSL has no log10: log10(x) = log(x) / ln 10.
     float m = absMag + 5.0 * (log(d / 10.0) / 2.302585093);
-    size = clamp(${f(MIN_SIZE_PX)} + (uLimit - m) * ${f(SIZE_PER_MAG)}, ${f(MIN_SIZE_PX)}, ${f(MAX_SIZE_PX)});
-    vAlpha = clamp((uLimit + ${f(FADE_MAGS)} - m) / ${f(FADE_MAGS)}, 0.0, 1.0);
+    size = clamp(${f(MIN_SIZE_PX)} + (uLimit + uBoost - m) * ${f(SIZE_PER_MAG)}, ${f(MIN_SIZE_PX)}, ${f(MAX_SIZE_PX)});
+    vAlpha = clamp((uLimit + uBoost + ${f(FADE_MAGS)} - m) / ${f(FADE_MAGS)}, 0.0, 1.0);
   }
 
   // Bit test without integers: floor(flags) mod 2 is bit 0.

@@ -26,3 +26,30 @@ describe('routes', () => {
     expect(parseHash(routeToHash(route))).toEqual(route);
   });
 });
+
+describe('mode routes', () => {
+  it('parses the three sky modes', () => {
+    expect(parseHash('#/sky-above')).toEqual({ page: 'sky-above' });
+    expect(parseHash('#/scale')).toEqual({ page: 'scale' });
+    expect(parseHash('#/sky-from?id=star:hip:27989')).toEqual({
+      page: 'sky-from',
+      id: 'star:hip:27989',
+    });
+  });
+
+  it('sky-from defaults to Proxima Centauri', () => {
+    expect(parseHash('#/sky-from')).toEqual({ page: 'sky-from', id: 'star:hip:70890' });
+  });
+
+  it('round-trips every route', () => {
+    for (const hash of [
+      '#/',
+      '#/why-dark',
+      '#/sky-above',
+      '#/scale',
+      '#/sky-from?id=star:hip:24436',
+    ]) {
+      expect(routeToHash(parseHash(hash))).toBe(hash);
+    }
+  });
+});

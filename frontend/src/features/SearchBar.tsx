@@ -56,6 +56,14 @@ export function SearchBar() {
   useEffect(() => setActive(0), [search.data]);
 
   const pick = (hit: SearchHit) => {
+    // On "Sky from a star", picking another star moves you to it; elsewhere, go back to the map.
+    if (window.location.hash.startsWith('#/sky-from') && hit.kind === 'star') {
+      navigate({ page: 'sky-from', id: hit.id });
+      setOpen(false);
+      setText('');
+      input.current?.blur();
+      return;
+    }
     if (window.location.hash && !['', '#', '#/'].includes(window.location.hash))
       navigate({ page: 'map' });
     choose(hit.id);

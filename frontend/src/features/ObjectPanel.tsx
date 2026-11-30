@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { formatSignificant } from '../i18n/format';
 import type { CelestialObject } from '../lib/api';
 import { referenceFor, useDistance, useObject } from '../lib/queries';
+import { navigate } from '../lib/route';
 import { useAppStore } from '../state/store';
 import { useChooseObject, useLanguage, useMapIndex } from './navigation';
 import { KIND_ICON } from './icons';
@@ -46,7 +47,10 @@ export function ObjectPanel({ id }: { id: string }) {
             <span aria-hidden="true">{KIND_ICON[o.kind]} </span>
             {t(`kind.${o.kind}`)}
           </p>
-          <h2 id="object-title" className="text-xl font-semibold text-slate-50">
+          <h2
+            id="object-title"
+            className="text-[28px] leading-tight font-bold tracking-[-0.02em] text-slate-50"
+          >
             {o.name}
           </h2>
           {o.aliases.length > 1 && (
@@ -93,6 +97,15 @@ export function ObjectPanel({ id }: { id: string }) {
         >
           {inCompare ? t('compare.added') : t('compare.add')}
         </button>
+        {o.kind === 'star' && o.id !== 'star:sol' && index !== null && (
+          <button
+            type="button"
+            onClick={() => navigate({ page: 'sky-from', id: o.id })}
+            className="rounded-full border border-sky-400/60 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-400/10"
+          >
+            {t('skyFrom.button')}
+          </button>
+        )}
       </div>
 
       <dl>

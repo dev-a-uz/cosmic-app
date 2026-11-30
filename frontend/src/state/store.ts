@@ -20,6 +20,8 @@ export interface DistanceTool {
 export interface Layers {
   names: boolean;
   exoplanetHosts: boolean;
+  milkyWay: boolean;
+  grid: boolean;
 }
 
 interface State {
@@ -29,6 +31,10 @@ interface State {
   layers: Layers;
   /** Objects picked for the comparison view (2–4 are compared). */
   compareIds: string[];
+  /** "Sky from a star": the star the camera stands on (null = normal map). */
+  observerId: string | null;
+  /** Brightness slider: extra magnitudes of "exposure" (0 = realistic, up to 4 = show faint stars). */
+  boost: number;
   /** Has the user touched the map yet? (Stops the first-load slow orbit and hides the prompt.) */
   interacted: boolean;
 
@@ -43,6 +49,8 @@ interface State {
   markInteracted: () => void;
   toggleCompare: (id: string) => void;
   clearCompare: () => void;
+  setObserver: (id: string | null) => void;
+  setBoost: (boost: number) => void;
 }
 
 let nonce = 0;
@@ -51,8 +59,10 @@ export const useAppStore = create<State>((set) => ({
   selectedId: null,
   fly: null,
   distance: { a: null, b: null, choosingB: false },
-  layers: { names: true, exoplanetHosts: false },
+  layers: { names: true, exoplanetHosts: false, milkyWay: true, grid: false },
   compareIds: [],
+  observerId: null,
+  boost: 0,
   interacted: false,
 
   select: (id) => set({ selectedId: id }),
@@ -72,4 +82,6 @@ export const useAppStore = create<State>((set) => ({
         : [...s.compareIds, id].slice(-4), // at most 4: the oldest drops out
     })),
   clearCompare: () => set({ compareIds: [] }),
+  setObserver: (id) => set(id ? { observerId: id, interacted: true } : { observerId: null }),
+  setBoost: (boost) => set({ boost }),
 }));
