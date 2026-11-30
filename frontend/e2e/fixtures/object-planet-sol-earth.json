@@ -1,0 +1,62 @@
+{
+  "id": "planet:sol:earth",
+  "kind": "planet",
+  "name": "Earth",
+  "aliases": ["Earth"],
+  "ra_deg": null,
+  "dec_deg": null,
+  "distance_pc": null,
+  "distance_err_pc": null,
+  "distance_source": null,
+  "distance_low_confidence": false,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "xyz_pc": null,
+  "position": {
+    "xyz_au": [0.3950646518001998, 0.8293813983327304, 0.3595161526158678],
+    "xyz_pc": [1.9153274811551194e-6, 4.020954487694654e-6, 1.742983493680366e-6],
+    "epoch": "2026-11-29",
+    "frame": "heliocentric ICRF, equatorial axes",
+    "source": "jpl_horizons",
+    "stale": false
+  },
+  "mass": {
+    "value": 1.0,
+    "unit": "earth_mass",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "radius": {
+    "value": 1.0,
+    "unit": "earth_radius",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "temperature_k": 288.15,
+  "temperature_kind": "mean (at 1 bar for giant planets)",
+  "spectral_type": null,
+  "apparent_mag": null,
+  "absolute_mag": null,
+  "color_bv": null,
+  "host_id": "star:sol",
+  "extra": { "diameter_km": 12756 },
+  "sources": [
+    {
+      "field": "mass",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    { "field": "position", "source": "jpl_horizons (per date)" },
+    {
+      "field": "radius",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "field": "temperature_k",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ]
+}

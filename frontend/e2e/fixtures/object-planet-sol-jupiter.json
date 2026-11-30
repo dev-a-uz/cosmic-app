@@ -1,0 +1,62 @@
+{
+  "id": "planet:sol:jupiter",
+  "kind": "planet",
+  "name": "Jupiter",
+  "aliases": ["Jupiter"],
+  "ra_deg": null,
+  "dec_deg": null,
+  "distance_pc": null,
+  "distance_err_pc": null,
+  "distance_source": null,
+  "distance_low_confidence": false,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "xyz_pc": null,
+  "position": {
+    "xyz_au": [-3.818885637229281, 3.37725165123881, 1.540541421749091],
+    "xyz_pc": [-0.000018514480035214638, 0.000016373378050703465, 7.468755575798949e-6],
+    "epoch": "2026-11-29",
+    "frame": "heliocentric ICRF, equatorial axes",
+    "source": "jpl_horizons",
+    "stale": false
+  },
+  "mass": {
+    "value": 317.92294807370183,
+    "unit": "earth_mass",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "radius": {
+    "value": 11.209156475384132,
+    "unit": "earth_radius",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "temperature_k": 163.14999999999998,
+  "temperature_kind": "mean (at 1 bar for giant planets)",
+  "spectral_type": null,
+  "apparent_mag": null,
+  "absolute_mag": null,
+  "color_bv": null,
+  "host_id": "star:sol",
+  "extra": { "diameter_km": 142984 },
+  "sources": [
+    {
+      "field": "mass",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    { "field": "position", "source": "jpl_horizons (per date)" },
+    {
+      "field": "radius",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "field": "temperature_k",
+      "source": "NASA NSSDCA Planetary Fact Sheet (D. R. Williams; page updated 2026-11-13) https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ]
+}

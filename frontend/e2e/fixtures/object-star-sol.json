@@ -1,0 +1,50 @@
+{
+  "id": "star:sol",
+  "kind": "star",
+  "name": "Sun",
+  "aliases": ["Sol", "Sun"],
+  "ra_deg": null,
+  "dec_deg": null,
+  "distance_pc": 0.0,
+  "distance_err_pc": 0.0,
+  "distance_source": null,
+  "distance_low_confidence": false,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "xyz_pc": [0.0, 0.0, 0.0],
+  "position": null,
+  "mass": {
+    "value": 1.0,
+    "unit": "solar_mass",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "radius": {
+    "value": 1.0,
+    "unit": "solar_radius",
+    "kind": null,
+    "err_plus": null,
+    "err_minus": null,
+    "reference_url": null
+  },
+  "temperature_k": 5772.0,
+  "temperature_kind": null,
+  "spectral_type": "G2V",
+  "apparent_mag": -26.7,
+  "absolute_mag": 4.85,
+  "color_bv": 0.656,
+  "host_id": null,
+  "extra": { "hyg_distance_pc": 0.0 },
+  "sources": [
+    { "field": "absolute_mag", "source": "hyg" },
+    { "field": "apparent_mag", "source": "hyg" },
+    { "field": "color_bv", "source": "hyg" },
+    { "field": "mass", "source": "IAU 2015 Resolution B3 (definition)" },
+    { "field": "position", "source": "origin" },
+    { "field": "radius", "source": "IAU 2015 Resolution B3 (definition)" },
+    { "field": "spectral_type", "source": "hyg" },
+    { "field": "temperature_k", "source": "IAU 2015 Resolution B3 (nominal)" }
+  ]
+}
