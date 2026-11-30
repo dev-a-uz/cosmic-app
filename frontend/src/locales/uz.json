@@ -4,8 +4,10 @@
     "tagline": "Atrofimizdagi yulduzlarning interaktiv atlasi"
   },
   "home": {
-    "prompt": "Istalgan yulduzni qidiring yoki tun osmoni nega qorongʻi ekanini soʻrang.",
-    "whyDarkLink": "Nega tun osmoni qorongʻi? →"
+    "whyDarkLink": "Nega tun osmoni qorongʻi? →",
+    "eyebrow": "Atrofimizdagi yulduzlar atlasi",
+    "heroLine1": "Istalgan yulduzni qidiring.",
+    "heroLine2": "Yoki tun osmoni nega qorongʻi ekanini soʻrang."
   },
   "language": {
     "label": "Til",
@@ -19,8 +21,7 @@
     "skyAboveYou": "Tepangizdagi osmon",
     "skyFromStar": "Yulduzdan koʻrinadigan osmon",
     "scale": "Masshtab",
-    "whyDark": "Osmon nega qorongʻi?",
-    "comingSoon": "Tez orada"
+    "whyDark": "Osmon nega qorongʻi?"
   },
   "health": {
     "checking": "Serverga ulanmoqda…",
@@ -129,7 +130,15 @@
     "names": "Yulduz nomlari",
     "exoplanetHosts": "Sayyorali yulduzlar",
     "home": "Quyoshga qaytish",
-    "sun": "Quyosh"
+    "sun": "Quyosh",
+    "sunTooFaint": "Quyosh · koʻzga koʻrinmaydi (yulduz kattaligi {{mag}})",
+    "milkyWay": "Somon yoʻli",
+    "grid": "Osmon toʻri",
+    "brightness": "Xira yulduzlarni koʻrsatish",
+    "brightnessReal": "Haqiqiy: qanday koʻrinsa, shunday",
+    "brightnessBoosted": "Kuchaytirilgan: xira yulduzlar ham koʻrinadi",
+    "tour": "Sayohatni boshlash",
+    "tourStop": "■ Sayohatni toʻxtatish"
   },
   "compare": {
     "title": "Taqqoslash",
@@ -188,6 +197,121 @@
     "answer": {
       "title": "Javob",
       "p1": "Tun osmoni qorongʻi, chunki koinotning yoshi cheklangan – taxminan 13,8 milliard yil, va uning katta qismidan yorugʻlik hali bizga yetib kelmagan; bundan tashqari, koinot kengaymoqda va bu yetib kelayotgan yorugʻlikni xiralashtiradi va qizartiradi. Qorongʻi osmon haqidagi bolalarcha savol koinotning boshlanishi borligiga dalil boʻlib chiqadi."
+    },
+    "eyebrow": "Ushbu loyiha boshlangan savol"
+  },
+  "skyFrom": {
+    "eyebrow": "Boshqa yulduzdan osmon",
+    "title": "Siz {{name}} ustida turibsiz",
+    "distance": "Uydan {{ly}} yorugʻlik yili uzoqda",
+    "help": "Atrofga qarash uchun suring. Tanish yulduz turkumlari yoʻq yoki shakli oʻzgargan, Quyoshimiz esa oddiy yulduzlardan biri: uning yozuvini qidiring.",
+    "exit": "Xaritaga qaytish",
+    "tryProxima": "Proksima Sentavrni sinab koʻring",
+    "hide": "Yashirish",
+    "show": "Men qayerdaman?",
+    "button": "Shu yerdan osmonni koʻrish"
+  },
+  "sky": {
+    "eyebrow": "Istalgan joydan osmon",
+    "titleEarth": "Tepangizdagi osmon",
+    "titlePlanet": "{{planet}}dan osmon",
+    "observer": "Qayerda turibsiz",
+    "timeSlider": "Vaqt (keyingi 24 soat)",
+    "dateSlider": "Sana (± 1 yil)",
+    "now": "Hozir",
+    "myLocation": "Mening joylashuvim",
+    "tashkent": "Toshkent",
+    "placeTashkent": "Toshkent, 41,31° sh.k., 69,28° sh.u.",
+    "placeMine": "Sizning joylashuvingiz",
+    "placeCustom": "Tanlangan joy",
+    "lat": "Kenglik",
+    "lon": "Uzunlik",
+    "geoError": "Joylashuv aniqlanmadi; oldingi joy koʻrsatilmoqda.",
+    "domeLabel": "Osmon xaritasi: markazda zenit, chetda ufq",
+    "planetLabel": "{{planet}}dan butun osmon, sayyoralar tekisligi boʻylab, markazda Quyosh",
+    "state": {
+      "day": "Hozir kunduz: yulduzlar osmonda bor, lekin havoda sochilgan quyosh nuri ularni yashiradi.",
+      "twilight": "Shafaq: eng yorqin yulduzlar va sayyoralar paydo boʻlmoqda.",
+      "night": "Tun: osmon yulduzlar uchun yetarlicha qorongʻi."
+    },
+    "moonPhase": "Oyning {{pct}}% qismi yoritilgan.",
+    "visibleNow": "Hozir ufqdan yuqorida: {{list}}.",
+    "noneVisible": "Hozir ufqdan yuqorida sayyora yoʻq.",
+    "sunFrom": "{{planet}}dan (Quyoshdan {{au}} a.b.) Quyosh Yerdagidan {{size}} marta kichik va {{faint}} marta xira koʻrinadi.",
+    "sunFromCloser": "{{planet}}dan (Quyoshdan {{au}} a.b.) Quyosh Yerdagidan {{size}} marta katta va {{faint}} marta yorqin koʻrinadi.",
+    "earthFrom": "Bu osmonda Yer Quyoshdan {{deg}}° uzoqlikda koʻrinadi.",
+    "planetNote": "Joylashuvlar sana uchun aniq; sayyoralarning bu yerdan yorqinligi hisoblanmagan, shuning uchun ular bir xil oʻlchamda chizilgan. Quyosh haqiqiy nisbiy oʻlchamida.",
+    "credit": "Quyosh, Oy va sayyoralar: astronomy-engine (VSOP87), taxminan bir yoy daqiqasi aniqlikda. Yulduzlar: bizning katalog.",
+    "dir": {
+      "N": "Sh",
+      "E": "Shq",
+      "S": "J",
+      "W": "Gʻ"
+    },
+    "bodies": {
+      "Sun": "Quyosh",
+      "Moon": "Oy",
+      "Mercury": "Merkuriy",
+      "Venus": "Venera",
+      "Earth": "Yer",
+      "Mars": "Mars",
+      "Jupiter": "Yupiter",
+      "Saturn": "Saturn",
+      "Uranus": "Uran",
+      "Neptune": "Neptun",
+      "Pluto": "Pluton"
+    }
+  },
+  "scale": {
+    "eyebrow": "Masshtab boʻylab sayohat",
+    "illustration": "Somon yoʻli tasviri",
+    "square": "1 katak = {{value}} {{unit}}",
+    "width": "Koʻrinish kengligi: 10^{{exp}} m",
+    "slider": "Yerdan Somon yoʻligacha kattalashtirish",
+    "play": "Boshlash",
+    "pause": "Pauza",
+    "reducedMotion": "Animatsiyalar kamaytirilgan; masshtablar orasida slayder yoki tugmalar bilan oʻting.",
+    "stops": {
+      "earth": {
+        "short": "Yer",
+        "title": "Yer",
+        "text": "Sayyoramiz diametri 12 756 km. Siz koʻrgan hamma narsa shu kichik doirada."
+      },
+      "moon": {
+        "short": "Oy",
+        "title": "Yer va Oy",
+        "text": "Oy 384 400 km uzoqlikda aylanadi. Yorugʻlik bu masofani 1,3 soniyada bosib oʻtadi."
+      },
+      "sun": {
+        "short": "Quyosh",
+        "title": "Quyosh",
+        "text": "Quyosh diametriga 109 ta Yer sigʻadi. Yer undan 1 astronomik birlik – 150 million km, 8 yorugʻlik daqiqasi uzoqlikda aylanadi."
+      },
+      "planets": {
+        "short": "Sayyoralar",
+        "title": "Sayyoralar",
+        "text": "Bugungi joylarida koʻrsatilgan. Neptun Yerdan 30 marta uzoqroqda, Quyoshdan 4 yorugʻlik soatidan ham uzoqda aylanadi."
+      },
+      "void": {
+        "short": "Boʻshliq",
+        "title": "Deyarli hech narsa",
+        "text": "Sayyoralardan keyin fazo juda boʻsh. Eng yaqin yulduz Yer–Quyosh masofasidan taxminan 270 000 marta uzoqroqda."
+      },
+      "nearest": {
+        "short": "Eng yaqin yulduzlar",
+        "title": "Eng yaqin yulduzlar",
+        "text": "4,2 yorugʻlik yili uzoqlikdagi Proksima va Alfa Sentavr; Barnard yulduzi, Sirius. Har bir nuqta – katalogimizdagi haqiqiy yulduz."
+      },
+      "neighbourhood": {
+        "short": "Atrofimiz",
+        "title": "Yulduz atrofimiz",
+        "text": "Bir necha ming yorugʻlik yili ichidagi minglab yulduzlar: ilovadagi 3D xaritadagi hammasi."
+      },
+      "milkyWay": {
+        "short": "Somon yoʻli",
+        "title": "Somon yoʻli",
+        "text": "Galaktikamiz diametri taxminan 100 000 yorugʻlik yili boʻlgan disk, Quyosh esa uning markazidan taxminan 26 000 yorugʻlik yili uzoqlikda. Galaktika tasvir sifatida chizilgan: bizda uning hammasi uchun maʼlumot yoʻq."
+      }
     }
   }
 }

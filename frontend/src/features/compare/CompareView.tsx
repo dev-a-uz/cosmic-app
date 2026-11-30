@@ -36,9 +36,9 @@ export function CompareView({ ids }: { ids: string[] }) {
 
   return (
     <div className="absolute inset-x-0 top-0 bottom-14 z-20 overflow-y-auto bg-space-950 pt-16">
-      <div className="mx-auto max-w-5xl px-4 py-6">
+      <div className="mx-auto max-w-5xl px-5 pt-10 pb-16">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-2xl font-semibold text-slate-50">{t('compare.title')}</h2>
+          <h2 className="headline-xl text-slate-50">{t('compare.title')}</h2>
           <button
             type="button"
             onClick={() => navigate({ page: 'map' })}
@@ -208,8 +208,8 @@ function SizePicture({ items }: { items: Item[] }) {
 
   if (sized.length === 0) return null;
   return (
-    <section aria-labelledby="sizes-title" className="mt-8">
-      <h3 id="sizes-title" className="text-lg font-semibold text-slate-100">
+    <section aria-labelledby="sizes-title" className="mt-16">
+      <h3 id="sizes-title" className="headline-lg text-slate-50">
         {t('compare.sizesTitle')}
       </h3>
       <p className="mt-1 text-xs text-slate-400">{t('compare.sizesHelp')}</p>
@@ -296,8 +296,8 @@ function TemperatureBar({ items }: { items: Item[] }) {
   });
   if (known.length === 0) return null;
   return (
-    <section aria-labelledby="temps-title" className="mt-8">
-      <h3 id="temps-title" className="text-lg font-semibold text-slate-100">
+    <section aria-labelledby="temps-title" className="mt-16">
+      <h3 id="temps-title" className="headline-lg text-slate-50">
         {t('compare.tempsTitle')}
       </h3>
       <p className="mt-1 text-xs text-slate-400">{t('compare.tempsHelp')}</p>

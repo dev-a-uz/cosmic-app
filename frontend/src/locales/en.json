@@ -4,8 +4,10 @@
     "tagline": "An interactive atlas of the stars around us"
   },
   "home": {
-    "prompt": "Search any star, or ask why the night sky is dark.",
-    "whyDarkLink": "Why is the night sky dark? →"
+    "whyDarkLink": "Why is the night sky dark? →",
+    "eyebrow": "An atlas of the stars around us",
+    "heroLine1": "Search any star.",
+    "heroLine2": "Or ask why the night sky is dark."
   },
   "language": {
     "label": "Language",
@@ -19,8 +21,7 @@
     "skyAboveYou": "Sky above you",
     "skyFromStar": "Sky from a star",
     "scale": "Scale",
-    "whyDark": "Why is the sky dark?",
-    "comingSoon": "Coming soon"
+    "whyDark": "Why is the sky dark?"
   },
   "health": {
     "checking": "Connecting to server…",
@@ -129,7 +130,15 @@
     "names": "Star names",
     "exoplanetHosts": "Stars with planets",
     "home": "Back to the Sun",
-    "sun": "Sun"
+    "sun": "Sun",
+    "sunTooFaint": "Sun · too faint to see (mag {{mag}})",
+    "milkyWay": "Milky Way",
+    "grid": "Sky grid",
+    "brightness": "Show fainter stars",
+    "brightnessReal": "Realistic: as bright as they really look",
+    "brightnessBoosted": "Boosted: fainter stars made visible",
+    "tour": "Take the tour",
+    "tourStop": "■ Stop the tour"
   },
   "compare": {
     "title": "Compare",
@@ -188,6 +197,121 @@
     "answer": {
       "title": "The answer",
       "p1": "The night sky is dark because the universe has a finite age, about 13.8 billion years, so light from most of it hasn't reached us yet, and because it is expanding, which dims and reddens the light that does arrive. A child's question about the dark sky turns out to be evidence that the universe had a beginning."
+    },
+    "eyebrow": "The question behind this project"
+  },
+  "skyFrom": {
+    "eyebrow": "Sky from another star",
+    "title": "You're standing on {{name}}",
+    "distance": "{{ly}} light-years from home",
+    "help": "Drag to look around. The constellations you know are gone or bent out of shape, and our Sun is just one more star: look for its label.",
+    "exit": "Back to the map",
+    "tryProxima": "Try Proxima Centauri",
+    "hide": "Hide",
+    "show": "Where am I?",
+    "button": "See the sky from here"
+  },
+  "sky": {
+    "eyebrow": "The sky, anywhere",
+    "titleEarth": "The sky above you",
+    "titlePlanet": "The sky from {{planet}}",
+    "observer": "Where you stand",
+    "timeSlider": "Time (next 24 hours)",
+    "dateSlider": "Date (± 1 year)",
+    "now": "Now",
+    "myLocation": "My location",
+    "tashkent": "Tashkent",
+    "placeTashkent": "Tashkent, 41.31° N, 69.28° E",
+    "placeMine": "Your location",
+    "placeCustom": "Custom place",
+    "lat": "Lat",
+    "lon": "Lon",
+    "geoError": "Location unavailable; still showing the last place.",
+    "domeLabel": "Sky chart: the dome of the sky, zenith in the centre, horizon at the edge",
+    "planetLabel": "The whole sky from {{planet}}, along the plane of the planets, with the Sun in the middle",
+    "state": {
+      "day": "It's daytime: the stars are still there, but sunlight scattered in the air hides them.",
+      "twilight": "Twilight: the brightest stars and planets are appearing.",
+      "night": "Night: the sky is dark enough for the stars."
+    },
+    "moonPhase": "The Moon is {{pct}}% lit.",
+    "visibleNow": "Above the horizon now: {{list}}.",
+    "noneVisible": "No planets above the horizon right now.",
+    "sunFrom": "From {{planet}}, {{au}} AU from the Sun, the Sun looks {{size}}× smaller and {{faint}}× fainter than from Earth.",
+    "sunFromCloser": "From {{planet}}, {{au}} AU from the Sun, the Sun looks {{size}}× bigger and {{faint}}× brighter than from Earth.",
+    "earthFrom": "Earth appears {{deg}}° from the Sun in this sky.",
+    "planetNote": "Positions are exact for the date; the planets' brightness from here isn't computed, so they're all drawn the same size. The Sun is drawn to its true relative size.",
+    "credit": "Sun, Moon and planet positions: astronomy-engine (VSOP87), accurate to about an arcminute. Stars: our catalogue.",
+    "dir": {
+      "N": "N",
+      "E": "E",
+      "S": "S",
+      "W": "W"
+    },
+    "bodies": {
+      "Sun": "Sun",
+      "Moon": "Moon",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Earth": "Earth",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn",
+      "Uranus": "Uranus",
+      "Neptune": "Neptune",
+      "Pluto": "Pluto"
+    }
+  },
+  "scale": {
+    "eyebrow": "A journey in scale",
+    "illustration": "Illustration of the Milky Way",
+    "square": "1 square = {{value}} {{unit}}",
+    "width": "View width: 10^{{exp}} m",
+    "slider": "Zoom from Earth to the Milky Way",
+    "play": "Play",
+    "pause": "Pause",
+    "reducedMotion": "Animations are reduced; use the slider or the buttons to move between scales.",
+    "stops": {
+      "earth": {
+        "short": "Earth",
+        "title": "Earth",
+        "text": "Our planet, 12,756 km across. Everything you have ever seen fits on this little circle."
+      },
+      "moon": {
+        "short": "Moon",
+        "title": "Earth and the Moon",
+        "text": "The Moon circles 384,400 km away. Light crosses that gap in 1.3 seconds."
+      },
+      "sun": {
+        "short": "Sun",
+        "title": "The Sun",
+        "text": "109 Earths would fit across the Sun. Earth orbits it at 1 astronomical unit: 150 million km, 8 light-minutes."
+      },
+      "planets": {
+        "short": "Planets",
+        "title": "The planets",
+        "text": "Shown where they are today. Neptune orbits 30 times farther out than Earth, more than 4 light-hours from the Sun."
+      },
+      "void": {
+        "short": "Emptiness",
+        "title": "Almost nothing",
+        "text": "Past the planets, space is very empty. The nearest star is about 270,000 times farther than Earth is from the Sun."
+      },
+      "nearest": {
+        "short": "Nearest stars",
+        "title": "The nearest stars",
+        "text": "Proxima and Alpha Centauri, 4.2 light-years away; Barnard's Star, Sirius. Each dot is a real star from our catalogue."
+      },
+      "neighbourhood": {
+        "short": "Neighbourhood",
+        "title": "Our stellar neighbourhood",
+        "text": "Thousands of stars within a few thousand light-years: everything in the 3D map of this app."
+      },
+      "milkyWay": {
+        "short": "Milky Way",
+        "title": "The Milky Way",
+        "text": "Our galaxy is a disc about 100,000 light-years across, and the Sun is about 26,000 light-years from its centre. The galaxy is drawn as an illustration: we don't have data for all of it."
+      }
     }
   }
 }

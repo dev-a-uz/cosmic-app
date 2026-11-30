@@ -70,8 +70,9 @@ export function WhyDarkPage() {
 
   return (
     <div className="absolute inset-x-0 top-0 bottom-14 z-20 overflow-y-auto bg-space-950 pt-16">
-      <article className="mx-auto max-w-3xl px-4 py-8 leading-relaxed text-slate-200">
-        <h2 className="text-3xl font-semibold text-slate-50">{t('olbers.title')}</h2>
+      <article className="mx-auto max-w-3xl px-5 pt-10 pb-16 text-slate-200">
+        <p className="eyebrow text-sky-300">{t('olbers.eyebrow')}</p>
+        <h2 className="headline-hero text-gradient mt-3 pb-1">{t('olbers.title')}</h2>
 
         {intro ? (
           <p className="mt-4 text-lg text-slate-100">{intro}</p>
@@ -84,14 +85,14 @@ export function WhyDarkPage() {
           )
         )}
 
-        <section className="mt-8">
-          <h3 className="text-xl font-semibold text-slate-50">{t('olbers.s1.title')}</h3>
-          <p className="mt-2">{t('olbers.s1.p1')}</p>
-          <p className="mt-2">{t('olbers.s1.p2')}</p>
+        <section className="mt-20">
+          <h3 className="headline-lg text-slate-50">{t('olbers.s1.title')}</h3>
+          <p className="lead mt-4">{t('olbers.s1.p1')}</p>
+          <p className="lead mt-4">{t('olbers.s1.p2')}</p>
         </section>
 
-        <section className="mt-8" aria-labelledby="sim-title">
-          <h3 id="sim-title" className="text-xl font-semibold text-slate-50">
+        <section className="mt-20" aria-labelledby="sim-title">
+          <h3 id="sim-title" className="headline-lg text-slate-50">
             {t('olbers.sim.title')}
           </h3>
           <p className="mt-2 text-sm text-slate-300">{t('olbers.sim.help')}</p>
@@ -207,19 +208,19 @@ export function WhyDarkPage() {
           <p className="mt-3 text-xs text-slate-400">{t('olbers.sim.toyNote')}</p>
         </section>
 
-        <section className="mt-8">
-          <h3 className="text-xl font-semibold text-slate-50">{t('olbers.s2.title')}</h3>
-          <p className="mt-2">{t('olbers.s2.p1')}</p>
+        <section className="mt-20">
+          <h3 className="headline-lg text-slate-50">{t('olbers.s2.title')}</h3>
+          <p className="lead mt-4">{t('olbers.s2.p1')}</p>
         </section>
 
-        <section className="mt-8">
-          <h3 className="text-xl font-semibold text-slate-50">{t('olbers.s3.title')}</h3>
-          <p className="mt-2">{t('olbers.s3.p1')}</p>
+        <section className="mt-20">
+          <h3 className="headline-lg text-slate-50">{t('olbers.s3.title')}</h3>
+          <p className="lead mt-4">{t('olbers.s3.p1')}</p>
         </section>
 
-        <section className="mt-8 rounded-2xl border border-sky-400/30 bg-sky-400/5 p-4">
-          <h3 className="text-xl font-semibold text-sky-100">{t('olbers.answer.title')}</h3>
-          <p className="mt-2">{t('olbers.answer.p1')}</p>
+        <section className="mt-24 rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-8 sm:p-10">
+          <h3 className="headline-xl text-gradient pb-1">{t('olbers.answer.title')}</h3>
+          <p className="lead mt-4">{t('olbers.answer.p1')}</p>
         </section>
 
         <button

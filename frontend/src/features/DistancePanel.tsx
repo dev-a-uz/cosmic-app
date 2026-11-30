@@ -82,7 +82,7 @@ export function DistancePanel() {
           )}
           {result.data && (
             <>
-              <p className="text-2xl font-light text-slate-50">
+              <p className="text-[32px] leading-tight font-semibold tracking-[-0.025em] text-slate-50">
                 <DistanceValue d={result.data} />
               </p>
               <p className="mt-1 text-xs text-slate-300">

@@ -4,11 +4,58 @@
 @theme {
   --color-space-950: #05070f;
   --color-space-900: #0b1020;
+  /* The system UI font: SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android.
+     No web font to download, so text appears instantly. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
 }
 
 body {
-  @apply bg-space-950 text-slate-100 antialiased;
+  @apply bg-space-950 font-sans text-slate-100 antialiased;
   background-image: radial-gradient(ellipse at 50% 30%, var(--color-space-900), transparent 70%);
+  font-feature-settings: 'kern', 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Type scale, in the spirit of big product pages: large bold headlines with tight letter
+   spacing, a small coloured label above, calm grey body text with generous line height. --- */
+@utility headline-hero {
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+@utility headline-xl {
+  font-size: clamp(2rem, 4.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+@utility headline-lg {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility lead {
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: rgb(161 161 170);
+}
+/* Soft sky-to-starlight gradient for a few key words. */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #7dd3fc 0%, #a78bfa 45%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Respect the operating system's "reduce motion" setting everywhere. */
