@@ -188,3 +188,20 @@ def test_russian_and_uzbek_names_are_searchable(built):
     assert find("Марс") == {"planet:sol:mars"}
     assert find("Mirrix") == {"planet:sol:mars"}
     assert find("Shi'ro") == {"star:hip:32349"}  # plain-apostrophe spelling of Shiʼro
+
+
+def test_localized_display_names_file(built):
+    _, _, settings = built
+    rows = json.loads((settings.out_dir / "names-localized.json").read_text())
+    by_id = {r["id"]: r for r in rows}
+    ids = json.loads((settings.out_dir / "stars-ids.json").read_text())
+    # The first name in each language is the display name ("Sirius|Shiʼro" → "Sirius").
+    assert by_id["star:hip:32349"]["ru"] == "Сириус"
+    assert by_id["star:hip:32349"]["uz"] == "Sirius"
+    assert by_id["planet:sol:mars"] == {"id": "planet:sol:mars", "ru": "Марс", "uz": "Mars"}
+    # Stars carry their position in stars.bin, so map labels can be translated directly.
+    assert ids[by_id["star:hip:32349"]["index"]] == "star:hip:32349"
+    assert ids[by_id["star:sol"]["index"]] == "star:sol"
+    assert by_id["moon:earth:moon"]["uz"] == "Oy" and "index" not in by_id["moon:earth:moon"]
+    # Only stars on the map carry an index, and it always points at the right star.
+    assert all(ids[r["index"]] == r["id"] for r in rows if "index" in r)

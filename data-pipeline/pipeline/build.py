@@ -25,7 +25,7 @@ from pipeline.config import HYG_VERSION, Settings
 from pipeline.database import write_database
 from pipeline.distances import choose_distances
 from pipeline.sources import curated, exoplanets, gaia, hipparcos, hyg
-from pipeline.starfile import select_map_stars, write_star_file
+from pipeline.starfile import select_map_stars, write_localized_names, write_star_file
 
 
 @dataclass
@@ -149,6 +149,8 @@ def build(
             "unknown distance: can't place in 3D (still searchable)",
         )
     star_count = write_star_file(map_stars, exo_hosts, proper_named, settings.out_dir)
+    display_names = curated.localized_display_names(objects, settings.curated_dir)
+    write_localized_names(display_names, map_stars, settings.out_dir)
 
     summary = _summary(
         objects,

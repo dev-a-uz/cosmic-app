@@ -46,3 +46,22 @@ name · bit 3 = the Sun.
   a star.
 - **Stars with unknown distance are left out** (they can't be placed in 3D). They're still in the
   database and searchable. The pipeline logs each one in `changes.csv`.
+
+## Names in the interface language: `names-localized.json`
+
+A small companion file (~4 KB) with the reviewed Russian and Uzbek names from
+`data-pipeline/curated/localized_names.csv`:
+
+```json
+[{"id": "star:hip:27989", "ru": "Бетельгейзе", "uz": "Betelgeyze", "index": 9}, ...]
+```
+
+- The first name in each language column of the CSV is the one shown; the others stay search
+  aliases only.
+- `index` is the star's position in `stars.bin`, so map labels can be translated without loading
+  `stars-ids.json`. Planets, the Moon and Pluto have no index (they aren't in the star file).
+- Objects not in the CSV aren't in this file and keep their official name in every language. We
+  don't transliterate names automatically: many accepted Russian forms differ from a letter-by-letter
+  spelling.
+- The file is optional: if it's missing (a data release built before it existed), the app shows
+  official names.

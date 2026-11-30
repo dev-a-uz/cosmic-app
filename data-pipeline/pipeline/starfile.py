@@ -17,6 +17,7 @@ typed array: `new Float32Array(buffer, 16, count * 3)` is the position buffer, w
 Stars are sorted brightest first, so the map can draw the first N stars while the rest load.
 A matching `stars-ids.json` lists each star's object id in the same order.
 `stars-labels.json` lists [index, name] for stars with a proper name (and the Sun).
+`names-localized.json` lists the reviewed Russian/Uzbek display names (see write_localized_names).
 """
 
 import json
@@ -69,6 +70,26 @@ def write_star_file(
     labels = [[int(i), str(stars["name"].iat[i])] for i in named]
     (out_dir / "stars-labels.json").write_text(json.dumps(labels, ensure_ascii=False))
     return count
+
+
+def write_localized_names(
+    names: dict[str, dict[str, str]], stars: pd.DataFrame, out_dir: Path
+) -> int:
+    """names-localized.json: [{"id", "ru", "uz", "index"}] for objects with reviewed names.
+
+    `index` (position in stars.bin) is there for stars on the map, so map labels can be translated
+    without loading the 2 MB id list; planets and the Moon have no index.
+    """
+    index_of = {object_id: i for i, object_id in enumerate(stars["id"])}
+    rows = []
+    for object_id, by_lang in sorted(names.items()):
+        row: dict[str, object] = {"id": object_id, **by_lang}
+        if object_id in index_of:
+            row["index"] = index_of[object_id]
+        rows.append(row)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "names-localized.json").write_text(json.dumps(rows, ensure_ascii=False))
+    return len(rows)
 
 
 def read_star_file(path: Path) -> dict[str, np.ndarray]:

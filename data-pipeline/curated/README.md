@@ -45,3 +45,14 @@ Notes on specific rows:
 
 The pipeline never lets these override a value measured by Gaia: they only fill gaps, and every
 use is logged in `changes.csv`.
+
+## `localized_names.csv`
+
+Russian and Uzbek (Latin) names, one row per object, matched by its English name (`english`).
+Several names per language are separated by `|`.
+
+- **Every** name becomes a search alias ("Полярная", "Temirqoziq").
+- The **first** name in each column is the one the app shows when that language is chosen
+  (`out/names-localized.json`); the official name then appears under it.
+- Objects not listed here keep their official name in every language. To translate another star,
+  add a row; please check the spelling against a Russian/Uzbek astronomy source first.

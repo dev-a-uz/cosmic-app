@@ -8,7 +8,7 @@ PY_STAMP := $(VENV)/.installed
 PIPE_STAMP := $(PIPE_VENV)/.installed
 NODE_STAMP := frontend/node_modules/.installed
 # The map loads these as static files, served by Vite (dev) or the CDN (production).
-MAP_FILES_COPY = mkdir -p frontend/public/data && cp data-pipeline/out/stars.bin data-pipeline/out/stars-ids.json data-pipeline/out/stars-labels.json frontend/public/data/
+MAP_FILES_COPY = mkdir -p frontend/public/data && cp data-pipeline/out/stars.bin data-pipeline/out/stars-ids.json data-pipeline/out/stars-labels.json data-pipeline/out/names-localized.json frontend/public/data/
 
 .DEFAULT_GOAL := help
 .PHONY: help setup dev data data-fresh data-offline api-types lint format test e2e clean

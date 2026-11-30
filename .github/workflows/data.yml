@@ -42,7 +42,7 @@ jobs:
         run: |
           gzip -kf9 astro.sqlite
           gzip -kf9 changes.csv
-          sha256sum astro.sqlite.gz stars.bin stars-ids.json stars-labels.json > SHA256SUMS
+          sha256sum astro.sqlite.gz stars.bin stars-ids.json stars-labels.json names-localized.json > SHA256SUMS
           ls -la
       - name: Publish release "data-latest"
         env:
@@ -53,7 +53,7 @@ jobs:
             gh release create data-latest --title "Data (latest build)" \
               --notes "Built by the 'Build data' workflow. Star data: CC BY-SA 4.0 (derived from HYG). See README for credits."
           gh release upload data-latest --clobber \
-            astro.sqlite.gz stars.bin stars-ids.json stars-labels.json summary.json changes.csv.gz SHA256SUMS
+            astro.sqlite.gz stars.bin stars-ids.json stars-labels.json names-localized.json summary.json changes.csv.gz SHA256SUMS
           python - <<'PY' > notes.md
           import json, datetime, os
           summary = json.load(open("summary.json"))
