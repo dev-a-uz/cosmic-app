@@ -1,0 +1,71 @@
+# Builds the data (make data) and publishes it as the GitHub Release "data-latest".
+# Render (backend) and Vercel (frontend) download it from there when they build. See DEPLOY.md
+# and docs/decisions/0006-deployment.md.
+#
+# Run it by hand (Actions → Build data → Run workflow) whenever the sources change, e.g. once
+# Gaia DR4 is online. It never runs on every push: the archives shouldn't be hit that often.
+name: Build data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create/update the release
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            data-pipeline/pyproject.toml
+      # Keep raw downloads between runs, so a rebuild doesn't re-query every archive.
+      - uses: actions/cache@v4
+        with:
+          path: data-pipeline/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Install
+        working-directory: data-pipeline
+        run: pip install -e ../backend -e .
+      - name: Build data
+        working-directory: data-pipeline
+        run: python -m pipeline build
+      - name: Package
+        working-directory: data-pipeline/out
+        run: |
+          gzip -kf9 astro.sqlite
+          gzip -kf9 changes.csv
+          sha256sum astro.sqlite.gz stars.bin stars-ids.json stars-labels.json > SHA256SUMS
+          ls -la
+      - name: Publish release "data-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: data-pipeline/out
+        run: |
+          gh release view data-latest >/dev/null 2>&1 || \
+            gh release create data-latest --title "Data (latest build)" \
+              --notes "Built by the 'Build data' workflow. Star data: CC BY-SA 4.0 (derived from HYG). See README for credits."
+          gh release upload data-latest --clobber \
+            astro.sqlite.gz stars.bin stars-ids.json stars-labels.json summary.json changes.csv.gz SHA256SUMS
+          python - <<'PY' > notes.md
+          import json, datetime, os
+          summary = json.load(open("summary.json"))
+          print(f"Built {datetime.datetime.now(datetime.UTC):%Y-%m-%d %H:%M} UTC by run {os.environ['GITHUB_RUN_ID']}.")
+          print()
+          print("Star data: CC BY-SA 4.0 (derived from the HYG database). See README for all credits.")
+          print()
+          print("Star distances by source:")
+          for source, n in summary["star_distances_by_source"].items():
+              print(f"- {source}: {n:,}")
+          print(f"- low-confidence: {summary['low_confidence_distances']:,}")
+          print()
+          print(f"Gaia: {summary['gaia']}")
+          PY
+          gh release edit data-latest --notes-file notes.md

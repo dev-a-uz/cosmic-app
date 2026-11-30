@@ -1,0 +1,26 @@
+# Render "Blueprint": the backend API (free plan). See DEPLOY.md for the steps.
+# Render → New → Blueprint → pick this repository: it reads this file.
+services:
+  - type: web
+    name: cosmic-app-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    # Install the API, then download the prebuilt database from the "data-latest" GitHub Release.
+    buildCommand: pip install . && python scripts/fetch_data.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Render's Python version: any 3.12.x it offers (check Render's docs if this one is refused).
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Where the database is unpacked, relative to the repository root.
+      - key: DATABASE_PATH
+        value: backend/data/astro.sqlite
+      # Fill in after creating the GitHub repository, e.g.
+      # https://github.com/<you>/cosmic-app/releases/download/data-latest
+      - key: DATA_RELEASE_URL
+        sync: false
+      # Fill in after the Vercel deploy, e.g. https://cosmic-app.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
