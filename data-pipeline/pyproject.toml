@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmic-app-pipeline"
+version = "0.1.0"
+description = "Offline data pipeline for Cosmic App: HYG + Hipparcos + Gaia + exoplanets -> SQLite + stars.bin"
+requires-python = ">=3.12"
+# The coordinate math lives in the backend package (app.astro) and is imported from there, so there
+# is exactly one implementation. `make data` installs ../backend into the same environment.
+dependencies = [
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "astropy>=7.0",
+  "astroquery>=0.4.10",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.12", "black>=25.1"]
+
+[project.scripts]
+cosmic-pipeline = "pipeline.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]

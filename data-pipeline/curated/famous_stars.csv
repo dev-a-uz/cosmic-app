@@ -1,0 +1,18 @@
+id,name,field,value,err_plus,err_minus,reference,reference_url
+star:hip:27989,Betelgeuse,radius_solar,764,116,62,"Joyce et al. 2020, ApJ 902, 63 (model-derived; 3σ range)",https://doi.org/10.3847/1538-4357/abb8db
+star:hip:27989,Betelgeuse,mass_solar,17.75,1.25,1.25,"Joyce et al. 2020, ApJ 902, 63 (present-day mass 16.5–19; stored as the middle of that range)",https://doi.org/10.3847/1538-4357/abb8db
+star:hip:27989,Betelgeuse,temperature_k,3500,350,350,"Dolan et al. 2016, as cited in the review by Wheeler & Chatzopoulos 2023",https://arxiv.org/abs/2306.09449
+star:hip:32349,Sirius A,mass_solar,2.063,0.023,0.023,"Bond et al. 2017, ApJ (dynamical mass); arXiv:1703.10625",https://arxiv.org/abs/1703.10625
+star:hip:32349,Sirius A,radius_solar,1.711,0.013,0.013,"Kervella et al. 2003, A&A (interferometry + Hipparcos parallax), as cited in Davis et al. 2011",https://arxiv.org/abs/1010.3790
+star:hip:32349,Sirius A,temperature_k,9845,64,64,"Davis et al. 2011, PASA (SUSI interferometry); arXiv:1010.3790",https://arxiv.org/abs/1010.3790
+star:hip:24436,Rigel,radius_solar,78.9,7.4,7.4,"Moravveji et al. 2012, ApJ 747, 108",https://arxiv.org/abs/1201.0843
+star:hip:24436,Rigel,temperature_k,12100,150,150,"Przybilla et al. 2010, as used by Moravveji et al. 2012",https://arxiv.org/abs/1201.0843
+star:hip:70890,Proxima Centauri,mass_solar,0.1221,0.0022,0.0022,"Kervella et al. 2017, A&A 598, L7",https://doi.org/10.1051/0004-6361/201629930
+star:hip:70890,Proxima Centauri,temperature_k,2980,80,80,"Ribas et al. 2017, A&A; arXiv:1704.08449",https://arxiv.org/abs/1704.08449
+star:hip:71683,Rigil Kentaurus (α Cen A),radius_solar,1.2234,0.0053,0.0053,"Kervella et al. 2017, A&A 597, A137 (VLTI/PIONIER)",https://ui.adsabs.harvard.edu/abs/2017A%26A...597A.137K
+star:hip:71683,Rigil Kentaurus (α Cen A),mass_solar,1.1055,0.0039,0.0039,"Kervella et al. 2017, A&A 597, A137",https://ui.adsabs.harvard.edu/abs/2017A%26A...597A.137K
+star:hip:71681,Toliman (α Cen B),radius_solar,0.8632,0.0037,0.0037,"Kervella et al. 2017, A&A 597, A137 (VLTI/PIONIER)",https://ui.adsabs.harvard.edu/abs/2017A%26A...597A.137K
+star:hip:71681,Toliman (α Cen B),mass_solar,0.9373,0.0033,0.0033,"Kervella et al. 2017, A&A 597, A137",https://ui.adsabs.harvard.edu/abs/2017A%26A...597A.137K
+star:hip:69673,Arcturus,radius_solar,25.4,0.2,0.2,"Ramírez & Allende Prieto 2011, ApJ 743, 135",https://arxiv.org/abs/1109.4425
+star:hip:69673,Arcturus,mass_solar,1.08,0.06,0.06,"Ramírez & Allende Prieto 2011, ApJ 743, 135",https://arxiv.org/abs/1109.4425
+star:hip:69673,Arcturus,temperature_k,4286,30,30,"Ramírez & Allende Prieto 2011, ApJ 743, 135",https://arxiv.org/abs/1109.4425
