@@ -1,0 +1,44 @@
+{
+  "epoch_tdb_iso": "2026-12-01T00:00:00.000",
+  "epoch_jd_tdb": 2461375.5,
+  "queries": {
+    "earth_heliocentric_vector": {
+      "params": {
+        "id": "399",
+        "location": "@10 (Sun body centre)",
+        "refplane": "earth (ICRF equatorial)"
+      },
+      "x_au": 0.3627484543184942,
+      "y_au": 0.8413995961547995,
+      "z_au": 0.3647273643607488,
+      "range_au": 0.9861874932453033
+    },
+    "mars_heliocentric_vector": {
+      "params": {
+        "id": "499",
+        "location": "@10 (Sun body centre)",
+        "refplane": "earth (ICRF equatorial)"
+      },
+      "x_au": -0.6718287296836887,
+      "y_au": 1.336651495288613,
+      "z_au": 0.631210257848548,
+      "range_au": 1.623704853567579
+    },
+    "mars_from_earth_observer": {
+      "params": {
+        "id": "499",
+        "location": "500@399 (geocentre)"
+      },
+      "delta_au": 1.17749066251666,
+      "lighttime_min": 9.79289123
+    },
+    "mars_from_earth_geometric_vector": {
+      "params": {
+        "id": "499",
+        "location": "500@399",
+        "aberrations": "geometric"
+      },
+      "range_au": 1.177555742109547
+    }
+  }
+}
