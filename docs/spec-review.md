@@ -304,3 +304,17 @@ en.wikipedia.org/wiki/Proxima_Centauri
 | Olbers simulation: each pixel's first-star distance is exponential; static surface brightness is distance-independent; expansion → T/(1+z) and (1+z)⁻⁴ | Unit tests check the simulation against the exact formulas 1 − e^(−ct/λ) and 1/(1 + 4λ/D_H). Toy parameters stated on the page |
 | Deployment (D1, your choice): data built in GitHub Actions → release `data-latest`; Render and Vercel download it with checksums ([ADR 0006](decisions/0006-deployment.md)) | Dry-run tested locally, including a tampered file being rejected. Actual deploy needs your accounts ([DEPLOY.md](../DEPLOY.md)) |
 | Pages linked by URL hash (`#/compare?ids=…`, `#/why-dark`) | Shareable links without a router library or server configuration |
+
+### Stage 6 findings: the three new modes (30 Nov 2026)
+
+| Finding | Effect |
+|---|---|
+| "Sky from a star" reuses the map: the camera flies *into* the star (radius 10⁻⁵ pc ≈ 2 AU) and can only turn, not move | On arrival the camera turns to face the Sun (it lies at −position from the star), so home is the first thing you see |
+| From far stars the Sun is too faint to draw (from Betelgeuse: apparent magnitude ≈ 10.8, invisible to the eye) | Not hidden and not faked as visible: its label stays and says "too faint to see (mag 10.8)", the magnitude computed with the same m = M + 5 log₁₀(d/10 pc) as every star |
+| "Sky above you" from Earth: positions from astronomy-engine (VSOP87, ~1′), checked in tests against Polaris' altitude ≈ latitude, the equinox noon Sun, and the Earth–Mars range from our Horizons fixture (1.17756 AU) | Planet brightness as seen from *other* planets isn't computed (it needs phase functions per planet), so they're drawn the same size there; the page says so |
+| From Mercury and Venus the Sun is *bigger*, so the wording "N× smaller" was wrong for them | Separate sentence for planets inside Earth's orbit |
+| Scale journey stops placed by geometry: at "Earth and the Moon" the view must be wider than 2 × 384 400 km; at "nearest stars" wider than 2 × 4.2 ly | Both stops moved (10^8.7 m and 10^16.9 m); unit test still pins the captions |
+| The Milky Way at the end of the scale journey is an illustration, not data (we have no 3D map of the whole galaxy) | Labelled "illustration" on the canvas |
+| Overlapping labels on the 2D canvases (Saturn/Neptune from Mars, the α Centauri triple) | One shared placement helper tries spots around each dot in priority order and stays inside the canvas (unit-tested) |
+| The development browser pane stops calling `requestAnimationFrame`, so its screenshots of the 3D map were stale | Verified with headless Chromium (Playwright) instead; 3 new e2e tests (desktop + phone) cover the three modes |
+| Still not done: constellation lines (needs a data source you approve), city search for "Sky above you" (GeoNames needs approval; lat/lon fields and "My location" work meanwhile) | Listed as open items |

@@ -79,3 +79,27 @@ Pluto and the best-known stars). Please check the file; names I'm least sure of:
 
 Russian: "Альфа Центавра" is mapped to α Cen A (Rigil Kentaurus), "Альфа Центавра B" to Toliman;
 Elnath has both "Эльнат" and "Нат".
+
+## Stage 6–7 (sky from a star, the sky from Earth and the planets, the scale journey)
+
+| English | Uzbek (Latin), my draft | Russian, my draft | What I'm unsure about |
+|---|---|---|---|
+| Sky from a star | Yulduzdan koʻrinadigan osmon | Небо с другой звезды | — |
+| Scale | Masshtab | Масштаб | — |
+| You're standing on {{name}} | Siz {{name}} ustida turibsiz | Вы стоите на звезде {{name}} | Uzbek case ending after a Latin star name |
+| Drag to look around. The constellations you know are gone or bent out of shape, and our Sun is just one more star: look for its label. | Atrofga qarash uchun suring. Tanish yulduz turkumlari yoʻq yoki shakli oʻzgargan, Quyoshimiz esa oddiy yulduzlardan biri: uning yozuvini qidiring. | Перетаскивайте, чтобы осмотреться. Знакомых созвездий нет или они искажены, а наше Солнце — просто ещё одна звезда: найдите его подпись. | — |
+| Hide | Yashirish | Скрыть | — |
+| Where am I? | Men qayerdaman? | Где я? | Short enough for a pill button? |
+| Sun · too faint to see (mag {{mag}}) | Quyosh · koʻzga koʻrinmaydi (yulduz kattaligi {{mag}}) | Солнце · слишком тусклое, не видно (зв. вел. {{mag}}) | "yulduz kattaligi" for magnitude: is that the usual school term? |
+| The sky from {{planet}} | {{planet}}dan osmon | Небо с планеты {{planet}} | Uzbek: "{{planet}}dan" after names ending in a vowel (Veneradan, Marsdan) |
+| From {{planet}}, {{au}} AU from the Sun, the Sun looks {{size}}× smaller and {{faint}}× fainter than from Earth. | {{planet}}dan (Quyoshdan {{au}} a.b.) Quyosh Yerdagidan {{size}} marta kichik va {{faint}} marta xira koʻrinadi. | С планеты {{planet}} ({{au}} а. е. от Солнца) Солнце выглядит в {{size}} раз меньше и в {{faint}} раз тусклее, чем с Земли. | — |
+| From {{planet}}, {{au}} AU from the Sun, the Sun looks {{size}}× bigger and {{faint}}× brighter than from Earth. | {{planet}}dan (Quyoshdan {{au}} a.b.) Quyosh Yerdagidan {{size}} marta katta va {{faint}} marta yorqin koʻrinadi. | С планеты {{planet}} ({{au}} а. е. от Солнца) Солнце выглядит в {{size}} раза больше и в {{faint}} раза ярче, чем с Земли. | — |
+| Earth appears {{deg}}° from the Sun in this sky. | Bu osmonda Yer Quyoshdan {{deg}}° uzoqlikda koʻrinadi. | Земля видна в {{deg}}° от Солнца на этом небе. | — |
+| Positions are exact for the date; the planets' brightness from here isn't computed, so they're all drawn the same size. The Sun is drawn to its true relative size. | Joylashuvlar sana uchun aniq; sayyoralarning bu yerdan yorqinligi hisoblanmagan, shuning uchun ular bir xil oʻlchamda chizilgan. Quyosh haqiqiy nisbiy oʻlchamida. | Положения точны для даты; яркость планет отсюда не вычисляется, поэтому все они нарисованы одинаково. Солнце нарисовано в истинном относительном размере. | — |
+| N | Sh | С | Uzbek: Sh = shimol |
+| E | Shq | В | Uzbek: Shq = sharq (not "Sh", which is north). Is there a standard abbreviation? |
+| S | J | Ю | Uzbek: J = janub |
+| W | Gʻ | З | Uzbek: Gʻ = gʻarb |
+| A journey in scale | Masshtab boʻylab sayohat | Путешествие по масштабам | — |
+| Almost nothing | Deyarli hech narsa | Почти ничего | — |
+| Our stellar neighbourhood | Yulduz atrofimiz | Наши звёздные окрестности | — |
