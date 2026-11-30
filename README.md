@@ -4,21 +4,27 @@ An interactive astronomy web app: search stars, planets and exoplanets, compare 
 distance between any two objects, and fly through a 3D map of our stellar neighbourhood. It grew out of
 one childhood question: **why is the night sky dark if there are so many stars?** (Olbers' paradox).
 
-> Status: **Stage 5: comparison, "Why is the night sky dark?", deploy configuration.** Ready to
-> deploy: see [DEPLOY.md](DEPLOY.md). See [the stages](#roadmap).
+> Status: **all 7 stages built and tested.** Next: deploy (see [DEPLOY.md](DEPLOY.md)) and checks on
+> real devices. See [the stages](#roadmap).
 
 Demo: _not deployed yet: follow [DEPLOY.md](DEPLOY.md), then put the link here_
 
-## Features (planned)
+## Features
 
 - Search with typo tolerance across names, HIP/HD/Gaia IDs and aliases
 - Object panel where every number shows its source
 - Distance between any two objects, with uncertainty and light-travel time
-- 3D map of ~120,000 stars, coloured by temperature
+- 3D map of ~120,000 stars, coloured by temperature, with a Milky Way band, a sky grid, a
+  "show fainter stars" slider and a guided tour
 - Comparison of 2–4 objects, drawn to scale
 - "Why is the night sky dark?": an interactive Olbers' paradox simulation
-- Sky above you (default: Tashkent), sky from another star, scale journey
-- UI in English, Uzbek (Latin) and Russian
+- **Sky above you**: the sky dome for any place and time on Earth (default: Tashkent), and the sky
+  as seen from Mercury, Venus, Mars and the other planets
+- **Sky from a star**: stand on Proxima Centauri, Betelgeuse or any other star and look back for
+  the Sun
+- **Scale journey**: one zoom from Earth to the Milky Way, everything to true scale
+- UI in English, Uzbek (Latin) and Russian; search also understands Russian and Uzbek names
+  ("Бетельгейзе", "Qutb yulduzi")
 
 ## Run locally
 
@@ -54,7 +60,7 @@ Other targets: `make lint`, `make format`, `make test`, `make e2e`.
 ```mermaid
 flowchart LR
   subgraph Offline
-    P[data-pipeline] -->|HYG, Gaia DR3, Exoplanet Archive| DB[(SQLite + FTS5)]
+    P[data-pipeline] -->|HYG, Hipparcos, Gaia DR4, Exoplanet Archive| DB[(SQLite + FTS5)]
     P --> BIN[stars.bin]
   end
   subgraph Server
@@ -76,9 +82,12 @@ More detail: [docs/architecture.md](docs/architecture.md), [docs/coordinates.md]
 2. Data pipeline ✓
 3. Distance math + API ✓
 4. 3D map + search + object panel ✓
-5. Comparison + Olbers' paradox page + deploy ← _current_ (deploy steps are yours: DEPLOY.md)
-6. Sky above you + sky from another star
-7. Scale journey + polish
+5. Comparison + Olbers' paradox page + deploy configuration ✓
+6. Sky above you + sky from another star ✓
+7. Scale journey + polish ✓
+
+Next: deploy ([DEPLOY.md](DEPLOY.md)), frame-rate checks on real phones, constellation lines, city
+search for "Sky above you".
 
 ## Data credits
 
@@ -95,9 +104,11 @@ More detail: [docs/architecture.md](docs/architecture.md), [docs/coordinates.md]
 - **NASA Exoplanet Archive**: This research has made use of the NASA Exoplanet Archive, which is
   operated by the California Institute of Technology, under contract with the National Aeronautics
   and Space Administration under the Exoplanet Exploration Program.
-- **SIMBAD** _(name resolution, from Stage 3)_: This research has made use of the SIMBAD database,
+- **SIMBAD** _(name resolution)_: This research has made use of the SIMBAD database,
   operated at CDS, Strasbourg, France (Wenger et al. 2000, A&AS 143, 9).
-- **JPL Horizons** _(planet positions, from Stage 3)_: NASA/JPL-Caltech Solar System Dynamics.
+- **JPL Horizons** _(planet positions for the API)_: NASA/JPL-Caltech Solar System Dynamics.
+- **Astronomy Engine** by Don Cross ([MIT licence](https://github.com/cosinekitty/astronomy)):
+  Sun, Moon and planet positions in the browser (sky views and the scale journey).
 - **Planetary data**: NASA NSSDCA Planetary Fact Sheet (D. R. Williams).
 - **Solar values**: IAU 2015 Resolution B3.
 
