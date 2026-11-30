@@ -63,3 +63,19 @@ page admissions readers are most likely to read, so please read it in full. Spec
 | "Fit Betelgeuse" (scale the picture to it) | Betelgeuse boʻyicha | По объекту Betelgeuse | Both read a bit stiffly; better wording? |
 | "{{name}}ni olib tashlash" | — | — | Uzbek suffix after a Latin name ending in a vowel/consonant (Siriusni, Betelgeuseni) |
 | "In the Solar System" | Quyosh tizimida | В Солнечной системе | — |
+
+## Search names in Russian and Uzbek (`data-pipeline/curated/localized_names.csv`)
+
+Search now also finds objects by Russian and Uzbek names (51 objects: the Sun, planets, Moon,
+Pluto and the best-known stars). Please check the file; names I'm least sure of:
+
+| Star | Uzbek drafts to check |
+|---|---|
+| Sirius | "Shiʼro" (traditional name?) |
+| Canopus | "Suhayl" |
+| Polaris | "Qutb yulduzi", "Temirqoziq" |
+| Venus, Mars, Jupiter, Saturn | traditional "Zuhra", "Mirrix", "Mushtariy", "Zuhal" (are these still used?) |
+| Achernar, Hadar, Dubhe | Uzbek Latin spelling with x: "Axernar", "Xadar", "Dubxe" |
+
+Russian: "Альфа Центавра" is mapped to α Cen A (Rigil Kentaurus), "Альфа Центавра B" to Toliman;
+Elnath has both "Эльнат" and "Нат".

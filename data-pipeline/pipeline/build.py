@@ -131,6 +131,7 @@ def build(
     solar = catalog.finalise_solar_system(curated.load_solar_system(settings.curated_dir))
 
     objects = pd.concat([all_stars, planets, solar], ignore_index=True)
+    objects = curated.apply_localized_names(objects, settings.curated_dir, log)
     duplicated = objects["id"].duplicated(keep="first")
     for object_id in objects.loc[duplicated, "id"]:
         log.add("output", "dropped", object_id, "duplicate object id across sources")

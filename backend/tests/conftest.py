@@ -27,7 +27,7 @@ STARS = [
     ("star:hip:70890", "Proxima Centauri", ["Proxima Centauri", "HIP 70890", "Gl 551"], 217.439775, -62.679485, 771.64, 2.60, 11.01),
     ("star:hip:71683", "Rigil Kentaurus", ["Rigil Kentaurus", "Alp1 Cen", "HIP 71683", "HD 128620"], 219.911475, -60.833976, 754.81, 4.11, -0.01),
     ("star:hip:32349", "Sirius", ["Sirius", "9Alp CMa", "HIP 32349", "HD 48915"], 101.287215, -16.716116, 379.21, 1.58, -1.44),
-    ("star:hip:27989", "Betelgeuse", ["Betelgeuse", "58Alp Ori", "HIP 27989", "HD 39801"], 88.792935, 7.407063, 6.55, 0.83, 0.45),
+    ("star:hip:27989", "Betelgeuse", ["Betelgeuse", "58Alp Ori", "HIP 27989", "HD 39801", "Бетельгейзе", "Betelgeyze"], 88.792935, 7.407063, 6.55, 0.83, 0.45),
     ("star:hip:24436", "Rigel", ["Rigel", "19Bet Ori", "HIP 24436", "HD 34085"], 78.63447, -8.20164, 3.78, 0.34, 0.18),
 ]  # fmt: skip
 

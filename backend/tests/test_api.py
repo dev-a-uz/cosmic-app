@@ -34,6 +34,9 @@ def test_openapi_lists_all_endpoints(client):
         ("hd 48915", "star:hip:32349", "exact"),
         ("alf Ori", "star:hip:27989", "simbad"),  # not in our aliases → SIMBAD fallback
         ("Proxima", "star:hip:70890", "prefix"),
+        ("Бетельгейзе", "star:hip:27989", "exact"),  # Russian
+        ("бетельгеизе", "star:hip:27989", "fuzzy"),  # Russian, with a typo
+        ("Betelgeyze", "star:hip:27989", "exact"),  # Uzbek
     ],
 )
 def test_search_finds(client, query, expected_id, via):

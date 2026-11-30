@@ -170,3 +170,21 @@ def test_star_labels_file(built):
     ids = json.loads((settings.out_dir / "stars-ids.json").read_text())
     assert [ids[i] for i, _ in labels] == ["star:sol", "star:hip:32349"]
     assert labels[1][1] == "Sirius"
+
+
+def test_russian_and_uzbek_names_are_searchable(built):
+    _, db, _ = built
+
+    def find(alias):
+        rows = db.execute(
+            "SELECT object_id FROM name_search WHERE name_search MATCH ?", (f'"{alias}"',)
+        )
+        return {r[0] for r in rows}
+
+    assert find("Сириус") == {"star:hip:32349"}
+    assert find("Sirius") == {"star:hip:32349"}
+    assert find("Quyosh") == {"star:sol"}
+    assert find("Солнце") == {"star:sol"}
+    assert find("Марс") == {"planet:sol:mars"}
+    assert find("Mirrix") == {"planet:sol:mars"}
+    assert find("Shi'ro") == {"star:hip:32349"}  # plain-apostrophe spelling of Shiʼro

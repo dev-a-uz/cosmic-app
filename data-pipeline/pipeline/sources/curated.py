@@ -109,3 +109,39 @@ def apply_famous_stars(stars: pd.DataFrame, curated_dir: Path, log: ChangeLog) -
         out.at[i, "extra"] = extra
         log.add("curated", "changed", row["id"], f"{key} from literature", row["reference"])
     return out
+
+
+APOSTROPHES = str.maketrans({c: "'" for c in "ʻʼ‘’"})
+
+
+def apply_localized_names(objects: pd.DataFrame, curated_dir: Path, log: ChangeLog) -> pd.DataFrame:
+    """Russian and Uzbek names as extra searchable aliases (curated/localized_names.csv).
+
+    Each row is matched to an object by its English name (an existing alias), never by a number
+    typed by hand. Several names per language are separated by "|". Russian names that contain
+    "ё" also get an "е" spelling, because people often type it that way.
+    """
+    table = pd.read_csv(curated_dir / "localized_names.csv", keep_default_na=False)
+    by_alias: dict[str, int] = {}
+    for i, aliases in enumerate(objects["aliases"]):
+        for alias in aliases:
+            by_alias.setdefault(alias.lower(), i)
+    out = objects.copy()
+    aliases_col = list(out["aliases"])
+    for _, row in table.iterrows():
+        i = by_alias.get(row["english"].lower())
+        if i is None:
+            log.add(
+                "curated",
+                "skipped",
+                row["english"],
+                "localized name: no object with this English name",
+            )
+            continue
+        names = [n.strip() for lang in ("ru", "uz") for n in row[lang].split("|") if n.strip()]
+        names += [n.replace("ё", "е").replace("Ё", "Е") for n in names if "ё" in n.lower()]
+        # Uzbek oʻ, gʻ and ʼ are often typed as a plain apostrophe: add that spelling too.
+        names += [n.translate(APOSTROPHES) for n in names if any(c in n for c in "ʻʼ‘’")]
+        aliases_col[i] = list(dict.fromkeys([*aliases_col[i], *names]))
+    out["aliases"] = aliases_col
+    return out
