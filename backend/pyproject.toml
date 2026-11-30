@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmic-app-backend"
+version = "0.1.0"
+description = "API for Cosmic App, an astronomy web app"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34",
+  "numpy>=2.1",
+  "astropy>=7.0",
+  "astroquery>=0.4.10",  # JPL Horizons (planet positions), SIMBAD (name fallback)
+  "rapidfuzz>=3.10",     # typo-tolerant ranking of search results (approved 2026-11-29)
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "httpx>=0.28",   # needed by FastAPI's TestClient
+  "ruff>=0.12",
+  "black>=25.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+# Ruff only lints here; Black formats. Both use the same line length so they never disagree.
+# (Ruff can also format; see docs/spec-review.md, item E1.)
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes basics, I: import order, B: likely bugs, UP: modern syntax
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # line length is Black's job
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.setuptools.package-data]
+app = ["data/*.sql"]
